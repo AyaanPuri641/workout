@@ -7,494 +7,307 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Workout">
 <title>Aesthetics Workout Plan</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0A0A0F;
-    --card: #111118;
-    --card-inner: #0D0D14;
-    --card-deep: #0A0A12;
-    --border: #1A1A24;
-    --border-light: #2A2A34;
-    --text: #E8E8ED;
-    --text-dim: #888;
-    --text-muted: #666;
-    --text-faint: #555;
-    --text-ghost: #444;
-    --text-hidden: #333;
-    --accent: #FF6B35;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', 'Helvetica Neue', -apple-system, sans-serif;
-    min-height: 100vh;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
-  }
-
-  .ambient {
-    position: fixed; top: -30%; right: -20%; width: 600px; height: 600px;
-    border-radius: 50%; pointer-events: none; z-index: 0;
-    transition: background 0.6s ease;
-  }
-  .ambient2 {
-    position: fixed; bottom: -20%; left: -15%; width: 400px; height: 400px;
-    border-radius: 50%; pointer-events: none; z-index: 0;
-    transition: background 0.6s ease;
-  }
-
-  .container {
-    position: relative; z-index: 1;
-    max-width: 480px; margin: 0 auto; padding: 24px 16px;
-  }
-
-  .label {
-    font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
-    font-weight: 600; margin-bottom: 6px; font-family: 'Space Mono', monospace;
-  }
-  h1 { font-size: 28px; font-weight: 700; line-height: 1.2; color: #fff; }
-  .subtitle { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
-
-  .split-bar {
-    background: var(--card); border-radius: 14px; padding: 14px 16px;
-    margin-bottom: 20px; border: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center;
-  }
-  .split-tag {
-    font-size: 10px; font-weight: 600; font-family: 'Space Mono', monospace;
-    letter-spacing: 0.5px; padding: 3px 8px; border-radius: 6px;
-  }
-
-  .day-scroll {
-    display: flex; gap: 6px; margin-bottom: 20px; overflow-x: auto;
-    padding-bottom: 4px; scrollbar-width: none; -ms-overflow-style: none;
-  }
-  .day-scroll::-webkit-scrollbar { display: none; }
-
-  .day-btn {
-    flex: 0 0 auto; padding: 10px 14px; border-radius: 14px;
-    font-weight: 600; font-size: 12px; cursor: pointer;
-    transition: all 0.25s ease; font-family: 'DM Sans', sans-serif;
-    display: flex; flex-direction: column; align-items: center;
-    gap: 3px; min-width: 52px; border: 2px solid var(--border);
-    background: var(--card); color: var(--text-faint);
-  }
-  .day-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--accent); }
-  .day-btn .emoji { font-size: 16px; }
-
-  .day-card {
-    background: var(--card); border-radius: 20px; padding: 24px 20px;
-    margin-bottom: 16px; border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
-  }
-
-  .day-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-  .day-tag {
-    display: inline-block; padding: 4px 12px; border-radius: 20px;
-    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
-    text-transform: uppercase; margin-bottom: 8px;
-    font-family: 'Space Mono', monospace;
-  }
-  .day-title { font-size: 22px; font-weight: 700; color: #fff; }
-  .day-focus { font-size: 13px; color: #777; margin-top: 4px; }
-  .day-count { font-size: 28px; font-weight: 700; font-family: 'Space Mono', monospace; text-align: right; }
-  .day-count-label { font-size: 11px; color: var(--text-faint); }
-
-  .aesthetic-note {
-    padding: 10px 14px; border-radius: 10px; margin-bottom: 16px;
-    font-size: 12px; line-height: 1.5; font-style: italic;
-  }
-
-  .progress-bar { width: 100%; height: 4px; background: var(--border); border-radius: 4px; margin-bottom: 20px; overflow: hidden; }
-  .progress-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
-
-  .exercise-list { display: flex; flex-direction: column; gap: 8px; }
-
-  .exercise {
-    border-radius: 14px; background: var(--card-inner);
-    border: 1px solid var(--border); transition: all 0.2s ease; overflow: hidden;
-  }
-  .exercise.done { opacity: 0.65; }
-  .exercise.expanded { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
-
-  .exercise-row {
-    display: flex; align-items: flex-start; gap: 12px;
-    padding: 14px 16px; cursor: pointer;
-  }
-
-  .checkbox {
-    width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
-    border: 2px solid #333; background: transparent;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.2s ease; margin-top: 1px;
-  }
-  .checkbox.checked { border-color: var(--accent); background: var(--accent); }
-
-  .exercise-info { flex: 1; min-width: 0; }
-  .exercise-name {
-    font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px;
-  }
-  .exercise.done .exercise-name { color: var(--text-dim); text-decoration: line-through; }
-
-  .exercise-meta { display: flex; gap: 12px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
-  .exercise-meta .val { font-weight: 600; }
-  .exercise-tip { font-size: 11px; color: var(--text-faint); margin-top: 4px; font-style: italic; }
-
-  .how-btn {
-    flex-shrink: 0; padding: 6px 10px; border-radius: 8px;
-    border: 1px solid var(--border-light); background: #15151F;
-    color: var(--text-dim); font-size: 11px; font-weight: 600;
-    cursor: pointer; font-family: 'DM Sans', sans-serif;
-    transition: all 0.2s ease; margin-top: 1px;
-  }
-  .how-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
-
-  .expand-panel {
-    padding: 0 16px 16px; border-top: 1px solid color-mix(in srgb, var(--accent) 8%, transparent);
-  }
-  .expand-inner {
-    margin-top: 12px; padding: 14px; background: var(--card-deep);
-    border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
-  }
-  .expand-label {
-    font-size: 12px; font-weight: 700; letter-spacing: 1px;
-    text-transform: uppercase; font-family: 'Space Mono', monospace;
-    margin-bottom: 8px;
-  }
-  .expand-text { font-size: 13px; line-height: 1.65; color: #BBB; margin-bottom: 14px; }
-
-  .yt-btn {
-    width: 100%; padding: 12px 16px; border-radius: 10px;
-    font-size: 13px; font-weight: 600; cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    transition: all 0.2s ease;
-  }
-
-  .freq-card {
-    background: var(--card); border-radius: 16px; padding: 16px 18px;
-    margin-bottom: 16px; border: 1px solid var(--border);
-  }
-  .freq-title {
-    font-size: 12px; color: var(--text-dim); font-weight: 700;
-    letter-spacing: 1.5px; text-transform: uppercase;
-    font-family: 'Space Mono', monospace; margin-bottom: 12px;
-  }
-  .freq-row { margin-bottom: 10px; }
-  .freq-row:last-child { margin-bottom: 0; }
-  .freq-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
-  .freq-muscle { font-size: 12px; color: #BBB; font-weight: 500; }
-  .freq-detail { font-size: 11px; color: var(--text-muted); }
-  .freq-bar { width: 100%; height: 3px; background: var(--border); border-radius: 3px; overflow: hidden; }
-  .freq-fill { height: 100%; border-radius: 3px; opacity: 0.7; }
-
-  .tips-btn {
-    width: 100%; padding: 16px; border-radius: 16px;
-    border: 1px solid var(--border); background: var(--card);
-    color: var(--text); font-size: 14px; font-weight: 600;
-    cursor: pointer; font-family: 'DM Sans', sans-serif;
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 16px;
-  }
-  .tips-arrow { transition: transform 0.3s ease; font-size: 18px; }
-  .tips-arrow.open { transform: rotate(180deg); }
-
-  .tips-panel {
-    background: var(--card); border-radius: 16px; padding: 16px;
-    margin-bottom: 16px; border: 1px solid var(--border);
-    display: none; flex-direction: column; gap: 10px;
-  }
-  .tips-panel.open { display: flex; }
-  .tip {
-    font-size: 13px; color: #999; line-height: 1.5;
-    padding: 10px 12px; background: var(--card-inner);
-    border-radius: 10px; border-left: 3px solid var(--accent);
-  }
-
-  .footer {
-    text-align: center; padding: 16px 0 32px;
-    font-size: 12px; color: var(--text-hidden);
-  }
-  .footer-sub { color: var(--text-ghost); font-size: 11px; }
-
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  .day-card { animation: fadeIn 0.3s ease; }
+:root{--bg:#06060A;--c1:#0E0E15;--c2:#0A0A10;--c3:#08080D;--b1:#181822;--b2:#252530;--t:#EAEAF0;--t2:#8888A0;--t3:#5C5C72;--t4:#3D3D50;--t5:#2A2A38}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--t);font-family:'DM Sans',system-ui,sans-serif;min-height:100dvh;overflow-x:hidden;padding-bottom:80px}
+input[type="number"]{background:var(--c2);border:1px solid var(--b2);border-radius:10px;color:var(--t);font-family:'Space Mono',monospace;font-size:15px;padding:10px;width:72px;text-align:center;outline:none;-webkit-appearance:none;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+.g{position:fixed;width:500px;height:500px;border-radius:50%;pointer-events:none;z-index:0;transition:background .8s;filter:blur(40px);opacity:.5}
+.g1{top:-35%;right:-25%}
+.wrap{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 24px) 16px 20px 16px}
+.mono{font-family:'Space Mono',monospace}
+.tag{display:inline-block;padding:4px 10px;border-radius:8px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(6,6,10,.94);border-top:1px solid var(--b1);display:flex;justify-content:center;padding:5px 0 calc(5px + env(safe-area-inset-bottom));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.nb{flex:1;max-width:90px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;background:none;border:none;cursor:pointer;color:var(--t3);font-family:'DM Sans',sans-serif;font-size:8px;font-weight:700;letter-spacing:.6px;transition:color .2s}
+.nb.on{color:var(--accent,#FF6B35)}
+.nb svg{width:19px;height:19px}
+.tbar{position:fixed;top:0;left:0;right:0;z-index:99;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:space-between}
+.dscroll{display:flex;gap:5px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.dscroll::-webkit-scrollbar{display:none}
+.dbtn{flex:0 0 auto;padding:9px 11px;border-radius:11px;font-weight:600;font-size:11px;cursor:pointer;transition:all .25s;font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:46px;border:1.5px solid var(--b1);background:var(--c1);color:var(--t3)}
+.dc{background:var(--c1);border-radius:18px;padding:20px 16px;margin-bottom:12px;border:1px solid var(--b1);animation:fi .3s ease}
+.ex{border-radius:12px;background:var(--c2);border:1px solid var(--b1);transition:all .2s;overflow:hidden;margin-bottom:6px}
+.ex:last-child{margin-bottom:0}
+.exr{display:flex;align-items:flex-start;gap:9px;padding:12px 13px;cursor:pointer}
+.cb{width:19px;height:19px;border-radius:6px;flex-shrink:0;border:2px solid var(--t4);background:transparent;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:2px}
+.exn{font-size:13px;font-weight:600;margin-bottom:2px}
+.exm{display:flex;gap:9px;font-size:11px;color:var(--t2);flex-wrap:wrap}
+.exm .v{font-weight:700}
+.ext{font-size:10px;color:var(--t3);margin-top:2px;font-style:italic}
+.ll{display:inline-flex;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:5px;margin-top:4px}
+.ab{display:flex;gap:4px;flex-shrink:0;margin-top:2px}
+.sb{padding:5px 8px;border-radius:6px;border:1px solid var(--b2);background:var(--c3);color:var(--t2);font-size:9.5px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.lp{padding:10px 13px 13px;border-top:1px solid var(--b1)}
+.sr{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.sl{font-size:10px;font-weight:700;width:40px;flex-shrink:0}
+.ig{display:flex;align-items:center;gap:4px}
+.ig span{font-size:9px;color:var(--t3)}
+.svb{width:100%;padding:11px;border-radius:11px;border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:5px}
+.ep{padding:0 13px 13px;border-top:1px solid var(--b1)}
+.ei{margin-top:9px;padding:12px;background:var(--c3);border-radius:11px;border:1px solid var(--b1)}
+.yb{width:100%;padding:10px 12px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:9px}
+.fc{background:var(--c1);border-radius:14px;padding:13px 15px;margin-bottom:12px;border:1px solid var(--b1)}
+.fb{width:100%;height:3px;background:var(--b1);border-radius:3px;overflow:hidden}
+.pc{background:var(--c1);border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--b1)}
+.pb{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 13px;border-radius:11px;background:var(--c2);border:1px solid var(--b1);color:var(--t);font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:6px;text-align:left}
+.prb{display:inline-flex;font-size:8.5px;font-weight:700;padding:3px 6px;border-radius:5px;letter-spacing:.4px}
+.hr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--b1);font-size:11px}
+.hr:last-child{border-bottom:none}
+.ts{background:var(--c1);border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid var(--b1)}
+.ts h3{font-size:14px;font-weight:700;color:#fff;margin-bottom:9px}
+.ti{font-size:12px;color:#bbb;line-height:1.55;padding:8px 10px;background:var(--c2);border-radius:9px;margin-bottom:6px;border-left:3px solid var(--t3)}
+.ti:last-child{margin-bottom:0}
+.ti strong{color:var(--t)}
+.sbar{background:var(--c1);border-radius:11px;padding:11px 13px;margin-bottom:16px;border:1px solid var(--b1);display:flex;flex-wrap:wrap;gap:4px 7px;justify-content:center}
+.st{font-size:8.5px;font-weight:700;letter-spacing:.4px;padding:3px 6px;border-radius:4px}
+.ro{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);background:rgba(6,6,10,.88)}
+.mf{position:fixed;bottom:92px;right:14px;z-index:98;width:44px;height:44px;border-radius:12px;border:1px solid #FF2D5530;background:linear-gradient(135deg,#FF2D5520,#FF2D5508);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(255,45,85,.12)}
+.ft{text-align:center;padding:12px 0 26px;font-size:10px;color:var(--t4)}
+.clr{padding:5px 10px;border-radius:7px;background:#2a1515;border:1px solid #4a2020;color:#ff6b6b;font-size:9px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif}
+.bc{background:var(--c1);border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid var(--b1)}
+.bstat{display:flex;flex-direction:column;align-items:center;padding:16px;background:var(--c2);border-radius:12px;border:1px solid var(--b1)}
+.binput{background:var(--c2);border:1px solid var(--b2);border-radius:10px;color:var(--t);font-family:'Space Mono',monospace;font-size:16px;padding:12px;width:90px;text-align:center;outline:none;-webkit-appearance:none}
+.wrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--b1);font-size:12px}
+.wrow:last-child{border-bottom:none}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.pulse{animation:pulse 1.5s ease infinite}
 </style>
 </head>
 <body>
-
-<div class="ambient" id="ambient1"></div>
-<div class="ambient2" id="ambient2"></div>
-
-<div class="container" id="app"></div>
-
+<div class="g g1" id="g1"></div>
+<div class="tbar" id="tb" style="display:none"></div>
+<div class="ro" id="ro" style="display:none"></div>
+<div class="mf" onclick="window.open('music://','_self')"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FF2D55"><path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.802.42.127.856.187 1.297.228.555.052 1.11.062 1.667.062h11.03c.525 0 1.048-.015 1.57-.074.85-.096 1.66-.282 2.394-.727.96-.582 1.63-1.397 2.048-2.43.225-.556.354-1.14.42-1.737.042-.392.07-.785.084-1.18.003-.04.01-.078.013-.118V6.124z"/></svg></div>
+<div class="wrap" id="app"></div>
+<div class="bnav">
+<button class="nb on" onclick="sw('workout')" id="nw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5h11M6.5 12h11M6.5 17.5h11"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>WORKOUT</button>
+<button class="nb" onclick="sw('timer')" id="nt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M12 5V3M10 3h4"/></svg>TIMER</button>
+<button class="nb" onclick="sw('body')" id="nb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>BODY</button>
+<button class="nb" onclick="sw('progress')" id="np"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 20h18M6 16l4-4 4 4 4-8"/></svg>PROGRESS</button>
+<button class="nb" onclick="sw('tips')" id="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2a7 7 0 017 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 01-2 2h-4a2 2 0 01-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 017-7zM9 21h6"/></svg>TIPS</button>
+</div>
 <script>
-const DAYS = [
-  {
-    day: "Monday", label: "Chest & Triceps", focus: "Upper, Mid & Lower Chest + Triceps",
-    emoji: "🔥", color: "#FF6B35", tag: "Chest+Tri",
-    aesthetic: "Builds a full, defined chest — the centerpiece of an aesthetic upper body",
-    exercises: [
-      { name: "Incline Dumbbell Press", sets: 4, reps: "10-12", rest: "60s", note: "Upper chest — key for that full chest look", howTo: "Sit on an incline bench (30-45°). Hold dumbbells at chest level, press up until arms are straight, then lower slowly. The incline targets the upper chest which most beginners neglect.", search: "incline dumbbell press form" },
-      { name: "Flat Bench Press (Machine/Smith)", sets: 3, reps: "10-12", rest: "60s", note: "Overall chest mass builder", howTo: "Lie flat on bench. Grip bar slightly wider than shoulders, lower to mid-chest, push back up. Use the machine/Smith for safety as a beginner.", search: "smith machine bench press form" },
-      { name: "Cable Chest Fly", sets: 3, reps: "12-15", rest: "45s", note: "Sculpts the inner chest line", howTo: "Stand between two cable machines set at chest height. With slightly bent arms, bring both handles together in front of your chest. Squeeze hard at the center.", search: "cable chest fly" },
-      { name: "Chest Dips (Assisted)", sets: 3, reps: "8-10", rest: "60s", note: "Lower chest + tricep combo", howTo: "Use the assisted dip machine. Grip handles, lean forward slightly for chest, lower until arms are at 90°, then push up.", search: "assisted chest dip" },
-      { name: "Tricep Rope Pushdowns", sets: 3, reps: "12-15", rest: "45s", note: "Builds the horseshoe tricep shape", howTo: "At a cable machine, grab the rope. Keep elbows pinned at your sides and push down, spreading the rope apart at the bottom for a hard squeeze.", search: "tricep rope pushdown" },
-      { name: "Overhead Tricep Extension", sets: 3, reps: "12", rest: "45s", note: "Hits the long head for bigger arms", howTo: "Hold one dumbbell with both hands above your head. Lower behind your head by bending elbows, then extend back up. Targets the biggest part of the tricep.", search: "overhead tricep extension dumbbell" },
-      { name: "Plank Hold", sets: 3, reps: "40-60s", rest: "30s", note: "Core foundation for visible abs", howTo: "Forearm plank — elbows under shoulders, body straight from head to heels. Squeeze abs and glutes. Don't let hips sag or pike up.", search: "forearm plank hold form" },
-    ],
-  },
-  {
-    day: "Tuesday", label: "Back & Biceps", focus: "Width, Thickness & Arm Size",
-    emoji: "💪", color: "#4ECDC4", tag: "Back+Bi",
-    aesthetic: "Builds the V-taper — wide lats make your waist look smaller",
-    exercises: [
-      { name: "Assisted Pull-Ups", sets: 4, reps: "8-10", rest: "60s", note: "THE #1 exercise for a wide back", howTo: "Use the assisted pull-up machine. Grab bar with palms away, pull chin above bar, lower slowly. Builds lat width for the V-taper.", search: "assisted pull up machine" },
-      { name: "Lat Pulldown (Wide Grip)", sets: 3, reps: "10-12", rest: "60s", note: "More width — pull to upper chest", howTo: "Sit at lat pulldown, grab bar wide. Pull to upper chest squeezing shoulder blades. Think about pulling with elbows, not hands.", search: "wide grip lat pulldown" },
-      { name: "Seated Cable Row", sets: 3, reps: "10-12", rest: "60s", note: "Builds back thickness", howTo: "Sit at cable row with feet on platform. Pull handle to stomach, back straight, squeeze shoulder blades together.", search: "seated cable row" },
-      { name: "Dumbbell Row", sets: 3, reps: "10-12", rest: "60s", note: "Fixes left-right imbalances", howTo: "One knee and hand on bench, dumbbell in other hand. Pull up to hip like starting a lawnmower. Squeeze at top.", search: "single arm dumbbell row" },
-      { name: "EZ Bar Curls", sets: 3, reps: "10-12", rest: "45s", note: "Primary bicep mass builder", howTo: "Hold EZ bar on inner grips. Curl to chest without swinging, lower slowly — the slow negative builds more muscle.", search: "ez bar curl form" },
-      { name: "Incline Dumbbell Curls", sets: 3, reps: "10-12", rest: "45s", note: "Stretches bicep for a bigger peak", howTo: "Sit on incline bench, arms hanging with dumbbells. Curl up keeping upper arms still. The incline gives a deeper stretch.", search: "incline dumbbell curl" },
-      { name: "Hammer Curls", sets: 3, reps: "10-12", rest: "45s", note: "Forearms + brachialis for arm thickness", howTo: "Dumbbells with palms facing each other. Curl without swinging. Targets the outer arm making arms look thicker from the front.", search: "hammer curl dumbbell" },
-    ],
-  },
-  {
-    day: "Wednesday", label: "Shoulders & Abs", focus: "Capped Delts & Core Definition",
-    emoji: "🎯", color: "#F59E0B", tag: "Shoulders+Abs",
-    aesthetic: "Broad, round shoulders are the #1 aesthetic muscle — they make everything look better",
-    exercises: [
-      { name: "Dumbbell Shoulder Press", sets: 4, reps: "10-12", rest: "60s", note: "Overall shoulder mass", howTo: "Sit upright, dumbbells at shoulder height, palms forward. Press overhead, lower slowly. Don't arch your back.", search: "dumbbell shoulder press seated" },
-      { name: "Lateral Raises", sets: 4, reps: "12-15", rest: "45s", note: "THE key exercise for wider shoulders", howTo: "Light dumbbells at sides. Raise arms out to shoulder level, pause, lower slowly. Light weight + high reps = best results.", search: "lateral raise form" },
-      { name: "Face Pulls", sets: 3, reps: "15", rest: "45s", note: "Rear delts + posture = 3D shoulder look", howTo: "Cable at face height with rope. Pull toward face, separate rope ends. Elbows high and wide. Hits rear delts and improves posture.", search: "face pull cable rope" },
-      { name: "Front Raises", sets: 3, reps: "12", rest: "45s", note: "Front delt definition", howTo: "Dumbbells at thighs. Raise one arm straight to shoulder height, lower, alternate. No momentum.", search: "dumbbell front raise" },
-      { name: "Cable Lateral Raises", sets: 3, reps: "12-15", rest: "45s", note: "Constant tension = better shoulder cap", howTo: "Stand next to low cable, grab handle with far hand. Raise arm to shoulder height. Cable keeps tension throughout entire movement.", search: "cable lateral raise" },
-      { name: "Hanging Leg Raises", sets: 3, reps: "10-12", rest: "45s", note: "Lower abs — key for the V-line", howTo: "Hang from pull-up bar. Keep legs straight (or bend knees if too hard), raise to 90°, lower slowly. Carves the lower ab V-line.", search: "hanging leg raises" },
-      { name: "Cable Crunches", sets: 3, reps: "15", rest: "30s", note: "Weighted abs = visible abs faster", howTo: "Kneel at cable machine, rope behind head. Crunch down curling torso, squeeze abs hard. Adding weight makes abs pop sooner.", search: "cable crunch abs" },
-      { name: "Russian Twists", sets: 3, reps: "15 each", rest: "30s", note: "Obliques — carves the waistline", howTo: "Sit on floor, knees bent, lean back slightly. Hold weight at chest, rotate side to side tapping ground beside each hip.", search: "russian twists exercise" },
-    ],
-  },
-  {
-    day: "Thursday", label: "Legs", focus: "Quads, Hamstrings, Glutes & Calves",
-    emoji: "🦵", color: "#FF6B6B", tag: "Legs",
-    aesthetic: "Proportional legs prevent the 'chicken legs' look — balance is everything",
-    exercises: [
-      { name: "Goblet Squats", sets: 4, reps: "12", rest: "60s", note: "Overall leg foundation", howTo: "Hold dumbbell at chest with both hands. Squat like sitting in a chair, chest up, stand back up.", search: "goblet squat dumbbell" },
-      { name: "Leg Press", sets: 3, reps: "12", rest: "60s", note: "Quad mass without back strain", howTo: "Sit in leg press, feet shoulder-width on platform. Push up extending legs, don't fully lock knees.", search: "leg press machine form" },
-      { name: "Romanian Deadlift (Dumbbell)", sets: 3, reps: "10-12", rest: "60s", note: "Hamstrings + glutes", howTo: "Dumbbells in front of thighs. Hinge at hips, slide weights down legs until hamstring stretch. Stand up squeezing glutes.", search: "dumbbell romanian deadlift" },
-      { name: "Leg Extension (Machine)", sets: 3, reps: "12-15", rest: "45s", note: "Quad definition — the teardrop", howTo: "Sit in machine, pad on shins. Extend legs straight, squeeze quads hard at top, lower slowly.", search: "leg extension machine" },
-      { name: "Leg Curls (Machine)", sets: 3, reps: "12", rest: "45s", note: "Hamstring balance", howTo: "Lie face down, pad behind ankles. Curl heels toward butt, squeeze at top, lower slowly.", search: "lying leg curl machine" },
-      { name: "Standing Calf Raises", sets: 4, reps: "15-20", rest: "30s", note: "Calves need high volume", howTo: "Stand on step or machine. Rise on toes as high as possible, hold 1 second, lower until deep stretch.", search: "standing calf raise" },
-      { name: "Bicycle Crunches", sets: 3, reps: "15 each", rest: "30s", note: "Abs every other session", howTo: "Lie on back, hands behind head. Knee to opposite elbow, alternate slowly like pedaling a bike.", search: "bicycle crunches exercise" },
-    ],
-  },
-  {
-    day: "Friday", label: "Chest & Arms", focus: "Chest Detail + Bicep & Tricep Volume",
-    emoji: "⚡", color: "#A855F7", tag: "Chest+Arms",
-    aesthetic: "Extra arm volume — this is what makes arms fill out your sleeves",
-    exercises: [
-      { name: "Dumbbell Flat Bench Press", sets: 3, reps: "10-12", rest: "60s", note: "Chest thickness", howTo: "Lie flat, dumbbells above chest. Lower to sides with a big stretch, press up. Dumbbells allow deeper stretch than barbell.", search: "dumbbell flat bench press" },
-      { name: "Incline Cable Fly", sets: 3, reps: "12-15", rest: "45s", note: "Upper chest separation", howTo: "Cables at lowest. Lie on incline bench, bring handles together above upper chest in a hugging motion. Squeeze at top.", search: "incline cable fly" },
-      { name: "Bench Dips", sets: 3, reps: "10-12", rest: "45s", note: "Tricep finisher", howTo: "Hands on bench behind you, legs extended. Lower by bending elbows to 90°, push back up. Keep back close to bench.", search: "bench dips triceps" },
-      { name: "EZ Bar Curls", sets: 3, reps: "10-12", rest: "45s", note: "Bicep peak", howTo: "EZ bar on inner grips. Curl to chest without swinging. Lower slowly — the eccentric phase is where growth happens.", search: "ez bar curl" },
-      { name: "Tricep Rope Pushdowns", sets: 3, reps: "12-15", rest: "45s", note: "Horseshoe definition", howTo: "Cable machine, rope attachment. Elbows pinned, push down and spread rope at bottom. Squeeze 1 second.", search: "tricep rope pushdown" },
-      { name: "Cable Hammer Curls (Rope)", sets: 3, reps: "12", rest: "45s", note: "Arm thickness from the front", howTo: "Rope on low cable, palms facing each other. Curl to chest, squeeze, lower slowly. Builds the outer arm.", search: "cable rope hammer curl" },
-      { name: "Concentration Curls", sets: 3, reps: "10 each", rest: "45s", note: "Bicep peak isolation — the Arnold classic", howTo: "Sit on bench, elbow on inner thigh. Curl dumbbell with just your bicep, squeeze at top. No body English.", search: "concentration curl dumbbell" },
-      { name: "Leg Raises (Lying)", sets: 3, reps: "12", rest: "30s", note: "Lower ab V-line work", howTo: "Lie flat, hands under hips. Raise straight legs to 90°, lower slowly without touching floor.", search: "lying leg raises" },
-    ],
-  },
-  {
-    day: "Saturday", label: "Back & Shoulders", focus: "V-Taper Width + Shoulder Caps",
-    emoji: "🔋", color: "#10B981", tag: "Back+Shoulders",
-    aesthetic: "Double dose of the two muscles that define an aesthetic physique",
-    exercises: [
-      { name: "Assisted Pull-Ups (Wide Grip)", sets: 4, reps: "8-10", rest: "60s", note: "Maximum lat width", howTo: "Assisted machine, grip wide. Pull chin over bar, lower slowly. Wide grip = wider back = better V-taper.", search: "wide grip assisted pull up" },
-      { name: "Straight Arm Lat Pulldown", sets: 3, reps: "12", rest: "45s", note: "Isolates lats for that sweep", howTo: "Cable machine, bar at top. Straight arms, pull bar to thighs in an arc. Feel lats stretch and contract.", search: "straight arm lat pulldown" },
-      { name: "Reverse Fly (Machine)", sets: 3, reps: "12-15", rest: "45s", note: "Rear delts — 3D shoulder look", howTo: "Sit at reverse fly machine. Open arms wide like reverse tree hug. Squeeze rear delts and upper back.", search: "reverse fly machine" },
-      { name: "Arnold Press", sets: 3, reps: "10-12", rest: "60s", note: "Hits all 3 shoulder heads in one move", howTo: "Dumbbells in front of face, palms facing you. Press up while rotating palms forward. Reverse down. Named after Schwarzenegger.", search: "arnold press dumbbell" },
-      { name: "Lateral Raises (Drop Set)", sets: 3, reps: "12, 10, 8", rest: "60s", note: "Heavy → lighter without rest between drops", howTo: "12 reps heavy, immediately grab lighter for 10, then lighter for 8. No rest between drops. Shoulders will burn — that's the point.", search: "lateral raise drop set" },
-      { name: "Face Pulls", sets: 3, reps: "15", rest: "45s", note: "Posture + rear delt roundness", howTo: "Cable at face height with rope. Pull toward face, separate rope ends, squeeze upper back. Elbows high and wide.", search: "face pull cable" },
-      { name: "Cable Crunches", sets: 3, reps: "15", rest: "30s", note: "Weighted abs for the six-pack", howTo: "Kneel at cable, rope behind head. Crunch down curling torso, squeeze abs hard.", search: "cable crunch abs" },
-      { name: "Dead Hang", sets: 3, reps: "25-30s", rest: "30s", note: "Decompresses spine + grip", howTo: "Hang from pull-up bar, straight arms. Relax shoulders, breathe. Stretches lats and builds grip.", search: "dead hang pull up bar" },
-    ],
-  },
-  {
-    day: "Sunday", label: "Active Recovery", focus: "Stretch, Recover & Grow",
-    emoji: "🧘", color: "#6366F1", tag: "Recovery",
-    aesthetic: "Muscles grow during rest — recovery IS part of the aesthetic process",
-    exercises: [
-      { name: "Foam Rolling (Full Body)", sets: 1, reps: "10 min", rest: "—", note: "Focus on sore areas", howTo: "Foam roller on ground. Roll muscles over it — quads, hamstrings, back, calves. Pause on sore spots 20-30 seconds.", search: "" },
-      { name: "Dynamic Stretching", sets: 1, reps: "10 min", rest: "—", note: "Leg swings, arm circles", howTo: "Moving stretches: leg swings, arm circles, hip circles, walking high knees, butt kicks.", search: "" },
-      { name: "Light Walk or Cycle", sets: 1, reps: "15 min", rest: "—", note: "Easy pace, blood flow", howTo: "Relaxed walk or easy bike ride. Blood flow for recovery, not intensity.", search: "" },
-      { name: "Yoga / Static Stretching", sets: 1, reps: "10 min", rest: "—", note: "Hold each stretch 30s", howTo: "Hold stretches: touch toes, quad stretch, chest stretch, child's pose, pigeon pose. Breathe deeply.", search: "" },
-    ],
-  },
+const D=[
+{day:"Monday",label:"Chest & Triceps",focus:"Upper, Mid & Lower Chest + Triceps",emoji:"\u{1F525}",color:"#FF6B35",tag:"C+T",aesthetic:"Full defined chest \u2014 aesthetic centerpiece",exercises:[
+{name:"Incline Dumbbell Press",sets:4,reps:"10-12",rest:60,note:"Upper chest",howTo:"Set the bench to 30-45 degrees. Sit back with a dumbbell in each hand resting on your thighs, then kick them up to shoulder level as you lie back. Press the dumbbells up and slightly inward so they nearly touch at the top. Lower them slowly over 3 seconds until you feel a deep stretch in your upper chest. Your elbows should be at about 45 degrees from your body, not flared out wide.",search:"incline dumbbell press",ft:["Squeeze shoulder blades into the bench before every rep","Elbows at 45 degrees, not 90","3 second lowering phase every rep"]},
+{name:"Chest Press Machine",sets:3,reps:"10-12",rest:60,note:"Chest mass",howTo:"Adjust the seat so the handles line up with the middle of your chest. Sit with your back flat against the pad. Before pushing, take a breath and squeeze your chest. Push the handles straight forward until your arms are almost straight, then return slowly. Focus on feeling your chest doing the work, not your shoulders. If you feel it in your front shoulder instead of your chest, drop the weight.",search:"chest press machine",ft:["Adjust seat so handles are at mid-chest","Push with your chest, not your arms","Don't lock elbows at the top"]},
+{name:"Cable Chest Fly",sets:3,reps:"12-15",rest:45,note:"Inner chest line",howTo:"Set both cable pulleys to chest height. Grab the handles and step forward so there is tension in the cables with your arms extended to the sides. Bend your elbows slightly and keep that angle locked throughout the movement. Bring your hands together in a hugging arc in front of your chest. Squeeze hard for one second when your hands meet, then slowly open back out. This is about the squeeze, not the weight.",search:"cable chest fly",ft:["Keep a slight bend in the elbows throughout","Squeeze for 1 full second at the centre","Use a light enough weight to feel the stretch"]},
+{name:"Chest Dips (Assisted)",sets:3,reps:"8-10",rest:60,repsOnly:true,note:"Lower chest + triceps",howTo:"On the assisted dip machine, set the assistance weight so you can complete 8-10 clean reps. Grab the parallel bars and lean your torso forward about 15-20 degrees. This forward lean is what shifts the work to your chest instead of your triceps. Lower yourself until your upper arms are parallel to the floor, no deeper. Press back up and squeeze your chest at the top. Keep the lean throughout the whole set.",search:"assisted chest dip",ft:["Lean forward 15-20 degrees the whole time","Stop when upper arms are parallel to the floor","Feel the lower chest working, not the shoulders"]},
+{name:"Tricep Rope Pushdowns",sets:3,reps:"12-15",rest:45,note:"Horseshoe tricep",howTo:"Attach the rope to the high cable. Stand close to the machine and grab both ends of the rope with your palms facing each other. Pin your elbows tight against your sides and keep them there for the whole set. Push the rope down until your arms are straight, and at the bottom spread the two ends of the rope apart. Hold for a beat, then let the rope come back up in a controlled way. If your elbows drift forward, the weight is too heavy.",search:"tricep rope pushdown",ft:["Elbows glued to your ribs the entire set","Spread the rope apart at the bottom for the full contraction","Control the way up, don't let the stack pull you"]},
+{name:"Overhead Tricep Extension",sets:3,reps:"12",rest:45,note:"Long head = bigger arms",howTo:"Hold one dumbbell with both hands cupped under the top plate. Sit on a bench or stand with your feet shoulder-width apart. Press the dumbbell overhead, then lower it behind your head by bending at the elbows only. Your upper arms should stay vertical and close to your ears throughout. Lower until you feel a deep stretch in the back of your arms, then press back up. The long head of the tricep only gets fully stretched in this position, which is why this exercise matters.",search:"overhead tricep extension",ft:["Upper arms stay vertical and close to your head","Feel the stretch behind your arms at the bottom","Elbows forward and close together, not flaring out"]},
+{name:"Plank Hold",sets:3,reps:"40-60s",rest:30,timed:true,note:"Core foundation",howTo:"Get into a forearm plank: elbows directly under your shoulders, forearms flat on the floor, toes tucked. Your body should form a straight line from head to heels. Squeeze your abs, squeeze your glutes, and breathe steadily. If your hips sag or pike up, you have broken form. For your first sessions, use rest-pause: hold as long as you can, rest 5 seconds, continue until the target time is reached. That counts as one set.",search:"forearm plank",ft:["Squeeze your glutes, it keeps your hips level","If your lower back hurts, your core has switched off","Rest-pause technique is fine until you build up to full holds"]}
+]},
+{day:"Tuesday",label:"Back & Biceps",focus:"Width, Thickness & Arms",emoji:"\u{1F4AA}",color:"#4ECDC4",tag:"B+B",aesthetic:"V-taper \u2014 wide lats shrink your waist",exercises:[
+{name:"Assisted Pull-Ups",sets:4,reps:"8-10",rest:60,repsOnly:true,note:"#1 for wide back",howTo:"Set the assistance weight on the machine so 8-10 reps is genuinely hard. Grab the bar with your palms facing away, hands wider than shoulder width. Before you pull, depress your shoulder blades downward and slightly back. This is the most important step. Pull up by driving your elbows down toward your hips, not by pulling with your hands. Chin clears the bar, then lower yourself slowly over 3 seconds. Full hang at the bottom every rep.",search:"assisted pull up",ft:["Depress your shoulder blades before the first pull","Think 'drive elbows to hips', not 'pull with hands'","3 second lowering every rep to build real strength"]},
+{name:"Lat Pulldown (Wide)",sets:3,reps:"10-12",rest:60,note:"Lat width",howTo:"Sit with your thighs under the pad. Grip the bar wider than shoulder width, palms facing away. Lean back slightly, maybe 10-15 degrees, and lock that angle. Pull the bar down to your upper chest by driving your elbows toward the floor and toward your hips. Squeeze your lats at the bottom. Let the bar rise slowly to fully stretch your lats at the top. Do not rock back and forth or use momentum.",search:"wide lat pulldown",ft:["Only a slight lean back, lock it in and don't rock","Pull elbows down and back toward your hips","Stretch fully at the top so the lats get a full range"]},
+{name:"Seated Cable Row",sets:3,reps:"10-12",rest:60,note:"Back thickness",howTo:"Sit on the bench with your feet on the platform, knees slightly bent. Grab the handle and sit up straight. Pull the handle to your belly button while keeping your torso upright. Squeeze your shoulder blades together hard at the end of the pull. Hold for a beat, then let the weight pull your arms forward and your shoulder blades apart at the front. The stretch at the front is as important as the squeeze at the back.",search:"seated cable row",ft:["Sit tall, do not lean back when pulling","Pull to your belly button, not your chest","Let your shoulder blades fully open at the stretch position"]},
+{name:"Dumbbell Row",sets:3,reps:"10-12",rest:60,note:"Fixes imbalances",howTo:"Place your left knee and left hand on a bench, right foot flat on the floor. Your back should be parallel to the ground. With the dumbbell in your right hand, let your arm hang straight down. Row the dumbbell up toward your hip, not your chest. Your elbow should finish pointing at the ceiling. Squeeze for one second. Lower slowly. Switch sides. Because it is unilateral, your weaker side cannot cheat off the stronger one.",search:"dumbbell row",ft:["Pull toward your hip, not your chest","Elbow points to the ceiling at the top","Squeeze and hold for 1 second before lowering"]},
+{name:"EZ Bar Curls",sets:3,reps:"10-12",rest:45,note:"Bicep mass",howTo:"Grip the EZ bar at the angled grips with your palms facing up. Stand with your back against a wall if you tend to swing. Let the bar hang at arm's length, then curl it up to shoulder height by contracting your biceps. Do not let your elbows drift forward. Squeeze at the top, then lower the bar slowly over 3 seconds all the way to full extension. The lowering phase builds as much mass as the curl itself.",search:"ez bar curl",ft:["Stand against a wall to stop yourself swinging","Lower the bar fully for the complete range of motion","3 second negative every rep"]},
+{name:"Incline Dumbbell Curls",sets:3,reps:"10-12",rest:45,note:"Bicep peak",howTo:"Set a bench to about 60 degrees incline. Sit back against it with a dumbbell in each hand, arms hanging straight down behind your body. This stretched position is the whole point of this exercise. Curl both dumbbells up without letting your elbows swing forward. Lower slowly until your arms are fully extended and hanging again. The stretch you feel at the bottom when your arms are behind your body is what targets the long head of the bicep and builds the peak.",search:"incline dumbbell curl",ft:["Arms must hang behind your body at the bottom, that's the point","Don't let elbows drift forward during the curl","Go slow on the lowering to keep the tension on"]},
+{name:"Hammer Curls",sets:3,reps:"10-12",rest:45,note:"Arm thickness",howTo:"Hold a dumbbell in each hand with your palms facing each other, like you are holding hammers. Keep this grip throughout. Curl both dumbbells up at the same time, keeping your elbows pinned at your sides. The neutral grip targets the brachialis, a muscle that sits under the bicep and pushes it up, making your arms look thicker from the front and side. Lower under control all the way down.",search:"hammer curl",ft:["Palms face each other the entire movement, do not rotate","Both arms together so you can feel the balance","Controlled descent, no dropping"]}
+]},
+{day:"Wednesday",label:"Shoulders & Abs",focus:"Capped Delts & Core",emoji:"\u{1F3AF}",color:"#F59E0B",tag:"S+A",aesthetic:"Round shoulders make everything look better",exercises:[
+{name:"DB Shoulder Press",sets:4,reps:"10-12",rest:60,note:"Shoulder mass",howTo:"Sit on a bench with back support. Hold dumbbells at shoulder height, palms facing forward, elbows at about 90 degrees. Press straight up overhead until your arms are nearly straight, then lower back to the start. Keep your core braced and your lower back flat against the bench. Do not arch your back to get the weight up. If you are arching, the weight is too heavy.",search:"dumbbell shoulder press",ft:["Back flat against the bench, core tight","Press straight up, don't angle the dumbbells inward","If you are arching your lower back, drop the weight"]},
+{name:"Lateral Raises",sets:4,reps:"12-15",rest:45,note:"Wider shoulders",howTo:"Stand with a dumbbell in each hand at your sides. Use 3-5 kg, this is not an exercise where heavy weight helps. With a very slight bend in your elbows, raise both arms out to the sides until they are roughly at shoulder height. Lead with your elbows, not your hands. At the top, your pinky should be slightly higher than your thumb, like you are pouring water from a jug. Lower slowly over 2-3 seconds. If you are using momentum to swing the weights up, the weight is too heavy.",search:"lateral raise",ft:["3-5 kg is enough, perfect form is everything here","Lead with your elbows, not your hands","Pinky slightly higher than thumb at the top (the pouring motion)"]},
+{name:"Face Pulls",sets:3,reps:"15",rest:45,note:"Rear delts + posture",howTo:"Set the cable to about forehead height and attach a rope. Grab both ends of the rope with your palms facing down. Step back until there is full tension. Pull the rope toward your face, splitting it apart as it reaches you so each hand ends up beside your ears. Your elbows should be at or above shoulder height throughout. Squeeze your rear delts and upper back for a full second. This exercise fixes the forward shoulder posture that comes from too much pressing.",search:"face pull",ft:["Elbows must stay at or above shoulder height","Pull to your forehead, split the rope at your face","Keep the weight light, this is about rear delt activation not ego"]},
+{name:"Front Raises",sets:3,reps:"12",rest:45,note:"Front delt",howTo:"Stand holding a dumbbell in each hand at your thighs, palms facing your legs. With a slight bend in your elbow, raise one arm straight in front of you to shoulder height. Lower it back down, then raise the other. Alternate sides. Do not swing your torso or use momentum. Stop at shoulder height, going higher takes the tension off the front delt and puts it on your traps.",search:"front raise",ft:["Stop exactly at shoulder height, no higher","Alternate arms, keep your torso still","Slight bend in the elbow, never fully straight"]},
+{name:"Cable Lateral Raises",sets:3,reps:"12-15",rest:45,note:"Constant tension",howTo:"Set the cable to the lowest position. Stand side-on to the machine and grab the handle with the hand furthest from the machine. Step away until there is tension on the cable. Raise your arm out to the side to shoulder height, leading with your elbow. The cable provides constant tension through the full range of motion, unlike a dumbbell which gets easier at the bottom. Do one side fully, then switch.",search:"cable lateral raise",ft:["Stand far enough from the machine so there is tension at the bottom","The hand furthest from the machine holds the handle","Same form as dumbbell laterals, elbow leads"]},
+{name:"Hanging Leg Raises",sets:3,reps:"10-12",rest:45,repsOnly:true,note:"V-line abs",howTo:"Hang from a pull-up bar with both hands. Let your body come to a dead stop so you are not swinging. Brace your core and raise your legs together up to 90 degrees. Control them back down slowly. Do not swing or use momentum. If straight legs are too hard, bend your knees and raise your knees toward your chest instead. As you get stronger, move to straight legs.",search:"hanging leg raises",ft:["Dead stop between reps so there is no swinging","Bend knees if straight legs are too hard right now","Brace your abs before each rep, not during"]},
+{name:"Cable Crunches",sets:3,reps:"15",rest:30,note:"Weighted abs",howTo:"Kneel facing the cable machine. Attach a rope to the high pulley and grab both ends. Hold the rope at the sides of your head. From this kneeling position, crunch down by curling your ribs toward your hips. Your hips stay still, only your upper body moves. Squeeze at the bottom. Return up slowly but do not extend past neutral. This is a crunch, not a straight-arm pulldown. The movement is short and the contraction is everything.",search:"cable crunch",ft:["Hips stay still, only your upper body curls down","Curl your ribs to your hips, not your head to your knees","The range of motion is short, squeeze hard at the bottom"]},
+{name:"Russian Twists",sets:3,reps:"15 each",rest:30,repsOnly:true,note:"Obliques",howTo:"Sit on the floor with your knees bent and feet either flat or lifted slightly. Lean back to about 45 degrees until you feel your abs engage. Hold a weight at your chest. Rotate your torso to the right, touch the weight to the floor beside your hip, then rotate to the left. That is one rep per side. Move slowly and with control. The rotation comes from your torso, not from swinging your arms.",search:"russian twists",ft:["Lean back to 45 degrees and hold that angle","Rotate from the torso, not the arms","Go slow, there is no benefit to speed here"]}
+]},
+{day:"Thursday",label:"Legs",focus:"Quads, Hams, Glutes, Calves",emoji:"\u{1F9B5}",color:"#FF6B6B",tag:"Legs",aesthetic:"Proportional legs = complete aesthetic",exercises:[
+{name:"Goblet Squats",sets:4,reps:"12",rest:60,note:"Leg foundation",howTo:"Hold a dumbbell vertically at your chest with both hands cupped under the top plate. Stand with feet shoulder-width apart, toes turned out slightly. Brace your core. Sit down between your knees, going as deep as your mobility allows, ideally until your hips are below your knees. Your chest must stay up and your knees must track over your toes, not caving inward. Press through your heels to stand back up. The dumbbell at your chest acts as a counterbalance and actually helps you go deeper.",search:"goblet squat",ft:["Chest stays up the whole way down","Knees track out over your toes, never cave in","Go as deep as you can while keeping your chest up"]},
+{name:"Leg Press",sets:3,reps:"12",rest:60,note:"Quad mass",howTo:"Sit in the leg press machine with your back and head flat against the pad. Place your feet on the platform at about shoulder width, middle of the platform. Lower the platform by bending your knees until your knees are at roughly 90 degrees. Do not let your lower back peel off the seat at the bottom. Press back up by pushing through your whole foot. Stop just before your knees lock out at the top. Never lock your knees under load on a leg press.",search:"leg press",ft:["Feet shoulder-width apart, middle of the platform","Never lock your knees at the top, stop just short","Lower back must stay flat against the pad, do not let it peel off"]},
+{name:"Romanian Deadlift (DB)",sets:3,reps:"10-12",rest:60,note:"Hamstrings + glutes",howTo:"Stand holding a dumbbell in each hand at your thighs, palms facing your legs. Keep a slight bend in your knees throughout. Push your hips back like you are trying to touch the wall behind you with your butt. Let the dumbbells slide down the front of your legs. Lower until you feel a strong stretch in your hamstrings, which for most people is somewhere between mid-shin and the floor. Drive your hips forward to return to standing. The movement is a hip hinge, not a squat.",search:"dumbbell rdl",ft:["Push your hips BACK, do not bend at the knees","Dumbbells stay close to your legs the whole movement","Stop when your hamstrings are fully stretched, not just when you reach the floor"]},
+{name:"Leg Extension",sets:3,reps:"12-15",rest:45,note:"Quad teardrop",howTo:"Sit in the leg extension machine with your back against the pad and the ankle roller just above your ankles. Extend your legs up until they are straight. At the top, squeeze your quads hard for one full second. Then lower the weight slowly over 3 seconds. Do not let the weight drop. Full extension at the top and controlled lowering is what builds the teardrop shape of the quad above your knee.",search:"leg extension",ft:["Hold the top position for 1 full second, squeeze hard","3 second lowering, no dropping the weight","Full extension at the top every rep"]},
+{name:"Leg Curls",sets:3,reps:"12",rest:45,note:"Hamstring balance",howTo:"Lie face down on the leg curl machine with the ankle roller just above your heels. Your hips should be flat against the pad. Curl your heels toward your glutes as far as they will go. At the top, squeeze your hamstrings. Lower slowly back down to full extension. Do not lift your hips off the pad to get more range, that is cheating and it reduces the effectiveness completely.",search:"leg curl",ft:["Hips flat on the pad the whole movement","Curl all the way to your glutes","Control the weight down, do not let it drop"]},
+{name:"Calf Raises",sets:4,reps:"15-20",rest:30,note:"Calves need volume",howTo:"Stand with the balls of your feet on an elevated surface, a step or a plate, with your heels hanging off the edge. Rise up on your toes as high as you can and hold for a full second. Then lower your heels all the way down below the step so you get a deep stretch in your calves. That full range from deep stretch to full contraction is what makes calf raises work. Calves are stubborn and need high reps and a complete range of motion every rep.",search:"calf raise",ft:["Full range of motion is essential, heels all the way down and toes all the way up","Hold at the top for 1 second every rep","Calves need high reps to grow, do not cut the set short"]},
+{name:"Bicycle Crunches",sets:3,reps:"15 each",rest:30,repsOnly:true,note:"Ab definition",howTo:"Lie on your back with your hands loosely behind your head and your knees bent. Lift your shoulder blades off the floor. Bring your right knee toward your chest while simultaneously rotating your left elbow toward that knee. Then switch. Move slowly enough that your abs are doing the work, not momentum. The key is the rotation of your torso, which is what hits the obliques alongside the rectus abdominis.",search:"bicycle crunches",ft:["Go slow, momentum kills the effectiveness","Rotate your torso, do not just tap elbow to knee","Shoulder blades stay off the floor for the whole set"]}
+]},
+{day:"Friday",label:"Chest & Arms",focus:"Chest + Bicep & Tricep Volume",emoji:"\u26A1",color:"#A855F7",tag:"C+A",aesthetic:"Arm volume \u2014 fills out your sleeves",exercises:[
+{name:"DB Flat Bench Press",sets:3,reps:"10-12",rest:60,note:"Chest thickness",howTo:"Lie flat on a bench with a dumbbell in each hand at chest level, palms facing forward. Before pressing, pull your shoulder blades together and down, like you are trying to put them in your back pockets. This protects your shoulders and positions your chest to do the work. Press the dumbbells up and slightly inward. Lower slowly with a 3 second count, letting your elbows drop to about 45 degrees from your body. Feel the stretch across your chest at the bottom.",search:"dumbbell bench press",ft:["Squeeze your shoulder blades together and down before every set","Elbows at 45 degrees, not flaring straight out to the sides","3 second lowering with a chest stretch at the bottom"]},
+{name:"Incline Cable Fly",sets:3,reps:"12-15",rest:45,note:"Upper chest separation",howTo:"Set a bench to 30 degrees incline and position it between two low cable pulleys. Grab a handle in each hand with a slight bend in your elbows. Start with your arms open wide at your sides. Bring your hands together above your upper chest in a hugging arc. Squeeze hard when your hands meet. Lower back out slowly, feeling the stretch. The incline shifts all the tension to the upper chest, and cables keep that tension constant throughout the entire movement.",search:"incline cable fly",ft:["Bench at 30 degrees, not steeper","Slight bend in elbows, locked throughout","Squeeze hard at the top and control the stretch at the bottom"]},
+{name:"Bench Dips",sets:3,reps:"10-12",rest:45,repsOnly:true,note:"Tricep finisher",howTo:"Sit on the edge of a flat bench with your hands gripping the edge beside your hips. Walk your feet out until your legs are straight or slightly bent. Lower your body by bending your elbows until your upper arms are parallel to the floor, keeping your back close to the bench. Press back up. The closer your back is to the bench, the more it hits your triceps. If your shoulders feel strained, shorten the range or put your feet closer.",search:"bench dips",ft:["Keep your back close to the bench throughout","Lower until upper arms are parallel to the floor, not deeper","If shoulders hurt, put your feet closer to you"]},
+{name:"EZ Bar Curls",sets:3,reps:"10-12",rest:45,note:"Bicep peak",howTo:"Same as Tuesday. Grip the angled part of the EZ bar, stand with your back straight, elbows at your sides. Curl the bar up to shoulder height without swinging. Squeeze at the top. Lower over 3 seconds to full extension. The full extension at the bottom is important for building the lower part of the bicep and total arm length.",search:"ez bar curl",ft:["Lower to full extension every rep","3 second negative","Elbows stay at your sides, no swinging"]},
+{name:"Tricep Pushdowns",sets:3,reps:"12-15",rest:45,note:"Horseshoe",howTo:"Attach the rope to the high cable. Elbows pinned at your sides. Push the rope down to full extension and spread the ends apart at the bottom for the full tricep contraction. Control back up. Same as Monday's rope pushdowns. By Friday your triceps have already had one session this week, so focus on the squeeze and contraction rather than going heavier.",search:"tricep pushdown",ft:["Spread the rope ends apart at the bottom","Elbows glued to your ribs","Focus on contraction quality, not adding weight"]},
+{name:"Cable Hammer Curls",sets:3,reps:"12",rest:45,note:"Arm thickness",howTo:"Attach a rope to the low cable. Stand facing the machine and grab both ends of the rope with your palms facing each other, like a hammer grip. Keep that neutral grip throughout. Curl the rope up to shoulder height without rotating your wrists. The neutral grip hits the brachialis and brachioradialis, which sit underneath and alongside the bicep and add thickness and width to your arm.",search:"cable hammer curl",ft:["Keep the neutral grip throughout, do not supinate","Elbows stay at your sides","Squeeze at the top for 1 second"]},
+{name:"Concentration Curls",sets:3,reps:"10 each",rest:45,note:"Bicep peak \u2014 Arnold classic",howTo:"Sit on the end of a bench with your legs spread. Hold a dumbbell in your right hand and rest your right elbow against the inside of your right thigh. This braces your arm so you absolutely cannot swing. Curl the dumbbell up toward your shoulder. At the top, rotate your wrist so your pinky turns outward. This supination at the top contracts the bicep as hard as it can go. Lower slowly. This is a finishing isolation move, go lighter than you think.",search:"concentration curl",ft:["Elbow braced on your inner thigh, no movement","Rotate your pinky outward at the top for maximum contraction","Lower very slowly, the negative is everything on this movement"]},
+{name:"Lying Leg Raises",sets:3,reps:"12",rest:30,repsOnly:true,note:"Lower ab V-line",howTo:"Lie flat on the floor or on a bench. Place your hands under your hips, palms down, to protect your lower back. Keep your legs straight and together. Raise them up to 90 degrees, then lower them back down slowly. Stop just before they touch the floor to keep the tension on your abs. If your lower back arches badly at the bottom, bend your knees slightly. The lower the legs go, the more your lower abs and hip flexors work.",search:"lying leg raises",ft:["Hands under your hips to support your lower back","Lower legs slowly and stop just before they touch the floor","Bend knees slightly if your back arches badly"]}
+]},
+{day:"Saturday",label:"Back & Shoulders",focus:"V-Taper + Shoulder Caps",emoji:"\u{1F50B}",color:"#10B981",tag:"B+S",aesthetic:"Double dose of the two key aesthetic muscles",exercises:[
+{name:"Wide Grip Pull-Ups (Assisted)",sets:4,reps:"8-10",rest:60,repsOnly:true,note:"Max lat width",howTo:"Set the assistance weight. Grab the bar with your palms facing away, hands well outside shoulder width. The wider your grip, the more the lats are targeted and the less the biceps contribute. Depress your shoulder blades before pulling. Pull up until your chin clears the bar. Lower yourself over 3 seconds to a full hang. A wider grip reduces your range of motion slightly but maximises the lat engagement for the V-taper.",search:"wide pull up",ft:["Hands well outside shoulder width for maximum lat width","Shoulder blades down before you pull","3 second lowering to a full dead hang every rep"]},
+{name:"Straight Arm Pulldown",sets:3,reps:"12",rest:45,note:"Lat isolation",howTo:"Set the cable to the high position and attach a straight bar or rope. Stand about a step back from the machine. Grip the bar with both hands, arms straight. Keep them straight throughout the entire movement. Pull the bar down in an arc from overhead to your thighs by squeezing your lats. Your arms are just levers, your lats are doing all the pulling. Lean forward slightly and brace your core. Return slowly.",search:"straight arm pulldown",ft:["Arms stay completely straight, they are just levers","Pull by squeezing your lats, not by bending your elbows","Lean slightly forward and keep your core braced"]},
+{name:"Reverse Fly",sets:3,reps:"12-15",rest:45,note:"Rear delts \u2014 3D look",howTo:"Either use the reverse fly machine or sit at the end of a bench leaning forward with a dumbbell in each hand. If using dumbbells, hinge forward until your chest is close to horizontal. Let the dumbbells hang. With a slight bend in your elbows, raise both arms out to the sides until they are parallel to the floor. Squeeze your rear delts hard for one second. Lower slowly. Use a very light weight. The rear delts are small and this movement is completely destroyed by too much weight.",search:"reverse fly",ft:["Very light weight, rear delts are small muscles","Hold the top position for 1 full second","If using dumbbells, torso is almost horizontal"]},
+{name:"Arnold Press",sets:3,reps:"10-12",rest:60,note:"All 3 shoulder heads",howTo:"Sit on a bench with back support. Hold a dumbbell in each hand at shoulder height with your palms facing toward you, like you have just finished a curl. As you press the dumbbells overhead, rotate your palms outward so that by the time your arms are fully extended, your palms face forward. Lower back down while rotating back to the starting position. The rotation through the press hits all three heads of the deltoid in one movement.",search:"arnold press",ft:["Start with palms facing you, finish with palms facing forward","The rotation must be smooth and continuous throughout","Keep your back flat against the bench and core tight"]},
+{name:"Lateral Raises (Drop Set)",sets:3,reps:"12,10,8",rest:60,note:"Heavy to light, no rest between",howTo:"Set up three pairs of dumbbells in descending weight, for example 6 kg, 5 kg, and 4 kg. Do 12 reps with the heaviest, immediately drop to the middle weight and do 10 reps, then immediately drop to the lightest and do 8 reps. No rest between the drops. Rest 60 seconds between full drop sets. The form is the same as regular lateral raises: elbows lead, pinky slightly higher than thumb at the top. The drop set creates intense muscular fatigue and growth stimulus.",search:"lateral raise drop set",ft:["Have all three pairs of dumbbells set up before you start","No rest between drops, just put one pair down and pick up the next","Same form as regular laterals, elbows lead"]},
+{name:"Face Pulls",sets:3,reps:"15",rest:45,note:"Posture + rear delts",howTo:"Same as Wednesday. Cable rope at forehead height. Pull the rope toward your face, splitting it apart so your hands end up beside your ears. Elbows high, squeeze for one second at the peak contraction. This is your second face pull session of the week, which is intentional. The rear delts are chronically undertrained on most people and need the extra frequency to keep up with the pressing muscles.",search:"face pull",ft:["Elbows at or above shoulder height throughout","Pinkies point backward at the fully contracted position","Keep it light and focus on the rear delt squeeze"]},
+{name:"Cable Crunches",sets:3,reps:"15",rest:30,note:"Six-pack",howTo:"Same as Wednesday. Kneel facing the high cable with the rope. Hold the rope at the sides of your head. Curl your ribs toward your hips, keeping your hips still. Exhale hard and squeeze your abs at the bottom of the movement. The exhale contracts the core even further. Return slowly without extending past neutral.",search:"cable crunch",ft:["Hips completely stationary throughout","Exhale hard at the bottom for maximum contraction","Short range of motion, do not try to extend back far"]},
+{name:"Dead Hang",sets:3,reps:"25-30s",rest:30,timed:true,note:"Decompress + grip",howTo:"Jump up to a pull-up bar and hang with your full bodyweight. Go completely limp. Let your shoulders rise up toward your ears, your spine decompress, and your lats stretch. Breathe slowly and hold for 25-30 seconds. This exercise decompresses the spine after a heavy back session, improves shoulder mobility, and builds grip strength. There is no pulling involved. Just hang and relax completely.",search:"dead hang",ft:["Go completely limp, this is not a pull-up","Let your shoulders rise and your spine stretch out","Breathe slowly and focus on relaxing"]}
+]},
+{day:"Sunday",label:"Recovery",focus:"Stretch & Grow",emoji:"\u{1F9D8}",color:"#6366F1",tag:"Rest",aesthetic:"Muscles grow during rest",exercises:[
+{name:"Foam Rolling",sets:1,reps:"10 min",rest:0,timed:true,note:"Sore areas",howTo:"Roll slowly along each major muscle group: calves, hamstrings, glutes, quads, IT band on the outside of your thigh, lats, and upper back. When you find a sore spot, stop and hold your bodyweight on it for 20-30 seconds. Do not roll back and forth quickly, that does nothing. The hold is what releases the tension. Spend more time on the muscles that worked the hardest in your last few sessions.",search:"",ft:["Hold on sore spots for 20-30 seconds instead of rolling fast","Cover calves, hamstrings, quads, glutes, lats, and upper back","More time on whatever is most sore from this week"]},
+{name:"Dynamic Stretching",sets:1,reps:"10 min",rest:0,timed:true,note:"Mobility",howTo:"Move through a series of controlled movements that take your joints through their full range. Do 10-15 reps of each: leg swings forward and back, leg swings side to side, arm circles both directions, hip circles, trunk rotations, and walking lunges. Unlike static stretching, dynamic stretching warms the joints and improves mobility without reducing muscle function. This is also good to do before any session as a warmup.",search:"",ft:["10-15 reps of each movement, controlled not fast","Cover all the major joints: hips, shoulders, ankles, thoracic spine","This is the warmup for the rest of your recovery session"]},
+{name:"Light Walk/Cycle",sets:1,reps:"15 min",rest:0,timed:true,note:"Blood flow",howTo:"Walk, cycle gently, or do any light cardiovascular activity at a pace where you could hold a full conversation without effort. This is active recovery, not cardio training. The goal is to get blood moving through your muscles, which clears waste products and delivers nutrients to help them recover faster. If you feel like you are working at all, slow down. This is easier than it sounds.",search:"",ft:["Conversational pace only, if you cannot talk easily you are going too hard","15 minutes is enough, more is not better","Any movement counts: walk, cycle, swim, light tennis rallying"]},
+{name:"Static Stretching",sets:1,reps:"10 min",rest:0,timed:true,note:"Hold 30s each",howTo:"Hold each stretch for a minimum of 30 seconds. Suggested sequence: seated hamstring stretch, standing quad stretch, lying glute stretch or pigeon pose, doorframe chest stretch, cross-body shoulder stretch, overhead tricep stretch, and childs pose for your lats and lower back. Breathe into each stretch. The stretch should feel uncomfortable but not painful. Only static stretching after your muscles are already warm, which is why it comes last.",search:"",ft:["Hold each position for a full 30 seconds minimum","Breathe into the stretch, each exhale allows you to go a little deeper","Never static stretch cold muscles, always do it after activity"]}
+]}
 ];
+const FR=[{m:"Shoulders",f:"3x",w:"100%",c:"#F59E0B"},{m:"Back",f:"2x",w:"70%",c:"#4ECDC4"},{m:"Chest",f:"2x",w:"70%",c:"#FF6B35"},{m:"Arms",f:"3x",w:"100%",c:"#A855F7"},{m:"Abs",f:"4x",w:"100%",c:"#FF6B6B"},{m:"Legs",f:"1x",w:"40%",c:"#10B981"}];
 
-const TIPS = [
-  { text: "🎾 2 hrs of tennis & pickleball daily = amazing cardio. You don't need extra cardio. The gym builds the muscle underneath.", color: "#FF6B35" },
-  { text: "📐 The V-taper illusion: Wide shoulders + wide back + small waist = aesthetic. That's why we hit shoulders and back twice a week.", color: "#4ECDC4" },
-  { text: "📈 Progressive overload: Add 1 rep or 1 kg each week. Small gains compound into big results over months.", color: "#F59E0B" },
-  { text: "🥩 Protein is non-negotiable: ~100g/day (1.6g per kg). Chicken, eggs, Greek yogurt, paneer, dal, whey.", color: "#FF6B6B" },
-  { text: "💤 Sleep 8-9 hours. Growth hormone peaks during deep sleep. Skipping sleep = skipping gains.", color: "#A855F7" },
-  { text: "⏳ Aesthetics take time. Trust the process — real changes show in 8-12 weeks of consistency.", color: "#10B981" },
-  { text: "🪞 Take progress photos monthly (same lighting, same pose). The mirror lies daily but photos don't.", color: "#6366F1" },
-];
+function gw(){const d=new Date(),j=new Date(d.getFullYear(),0,1);return Math.ceil(((d-j)/864e5+j.getDay()+1)/7)}
+function curW(){const b=S.body;return b.weights.length?b.weights[b.weights.length-1].weight:62.75}
+function curH(){return S.body.height||170}
+function bmi(){const w=curW(),h=curH()/100;return(w/(h*h)).toFixed(1)}
+function bmiCat(){const b=parseFloat(bmi());if(b<18.5)return{t:"Underweight",c:"#F59E0B"};if(b<25)return{t:"Normal",c:"#10B981"};if(b<30)return{t:"Overweight",c:"#F59E0B"};return{t:"Obese",c:"#FF6B6B"}}
+function protein(){return Math.round(curW()*1.6)}
+function fd(d){return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
+function fmt(ms){const s=Math.floor(ms/1e3),m=Math.floor(s/60);return`${String(m).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
 
-const FREQ = [
-  { muscle: "Shoulders", freq: "3x", note: "Mon + Wed + Sat", w: "100%", c: "#F59E0B" },
-  { muscle: "Back (Lats)", freq: "2x", note: "Tue + Sat", w: "70%", c: "#4ECDC4" },
-  { muscle: "Chest", freq: "2x", note: "Mon + Fri", w: "70%", c: "#FF6B35" },
-  { muscle: "Arms", freq: "3x", note: "Mon + Tue + Fri", w: "100%", c: "#A855F7" },
-  { muscle: "Abs / Core", freq: "4x", note: "Mon + Wed + Thu + Fri", w: "100%", c: "#FF6B6B" },
-  { muscle: "Legs", freq: "1x", note: "Thu (+ tennis)", w: "40%", c: "#10B981" },
-];
-
-let state = {
-  selectedDay: 0,
-  completed: JSON.parse(localStorage.getItem('workout_completed') || '{}'),
-  expanded: null,
-  showTips: false,
-};
-
-function save() { localStorage.setItem('workout_completed', JSON.stringify(state.completed)); }
-
-function render() {
-  const d = DAYS[state.selectedDay];
-  const completedCount = d.exercises.filter((_, i) => state.completed[`${state.selectedDay}-${i}`]).length;
-  const progress = (completedCount / d.exercises.length) * 100;
-
-  document.getElementById('ambient1').style.background = `radial-gradient(circle, ${d.color}15, transparent 70%)`;
-  document.getElementById('ambient2').style.background = `radial-gradient(circle, ${d.color}08, transparent 70%)`;
-
-  let html = `
-    <div style="margin-bottom:24px">
-      <p class="label" style="color:${d.color}">Aesthetics Program</p>
-      <h1>Build Your Best Physique</h1>
-      <p class="subtitle">62.75 kg · V-Taper · Lean Muscle · Defined Abs · 45-50 min</p>
-    </div>
-
-    <div class="split-bar">
-      ${DAYS.map((dd, i) => `<span class="split-tag" style="color:${dd.color};background:${dd.color}12">${dd.tag}</span>`).join('')}
-    </div>
-
-    <div class="day-scroll">
-      ${DAYS.map((dd, i) => `
-        <button class="day-btn ${state.selectedDay === i ? 'active' : ''}" onclick="selectDay(${i})" style="${state.selectedDay === i ? `border-color:${dd.color};background:${dd.color}12;color:${dd.color}` : ''}">
-          <span class="emoji">${dd.emoji}</span>
-          <span>${dd.day.slice(0, 3)}</span>
-        </button>
-      `).join('')}
-    </div>
-
-    <div class="day-card" style="border-color:${d.color}25">
-      <div class="day-header">
-        <div>
-          <div class="day-tag" style="background:${d.color}20;color:${d.color}">${d.label}</div>
-          <div class="day-title">${d.day}</div>
-          <div class="day-focus">${d.focus}</div>
-        </div>
-        <div>
-          <div class="day-count" style="color:${d.color}">${completedCount}/${d.exercises.length}</div>
-          <div class="day-count-label">done</div>
-        </div>
-      </div>
-
-      <div class="aesthetic-note" style="background:${d.color}08;border:1px solid ${d.color}15;color:${d.color}">
-        ✨ ${d.aesthetic}
-      </div>
-
-      <div class="progress-bar">
-        <div class="progress-fill" style="width:${progress}%;background:linear-gradient(90deg,${d.color},${d.color}AA)"></div>
-      </div>
-
-      <div class="exercise-list">
-        ${d.exercises.map((ex, i) => {
-          const key = `${state.selectedDay}-${i}`;
-          const isDone = !!state.completed[key];
-          const isExp = state.expanded === key;
-          return `
-            <div class="exercise ${isDone ? 'done' : ''} ${isExp ? 'expanded' : ''}" style="${isExp ? `border-color:${d.color}50` : isDone ? `border-color:${d.color}30;background:${d.color}10` : ''}">
-              <div class="exercise-row" onclick="toggleDone(${i})">
-                <div class="checkbox ${isDone ? 'checked' : ''}" style="${isDone ? `border-color:${d.color};background:${d.color}` : ''}">
-                  ${isDone ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}
-                </div>
-                <div class="exercise-info">
-                  <div class="exercise-name">${ex.name}</div>
-                  <div class="exercise-meta">
-                    <span><span class="val" style="color:${d.color}">${ex.sets}</span> sets</span>
-                    <span><span class="val" style="color:${d.color}">${ex.reps}</span> reps</span>
-                    <span>Rest: ${ex.rest}</span>
-                  </div>
-                  <div class="exercise-tip">💡 ${ex.note}</div>
-                </div>
-                <button class="how-btn ${isExp ? 'active' : ''}" style="${isExp ? `border-color:${d.color};background:${d.color}20;color:${d.color}` : ''}" onclick="event.stopPropagation();toggleExpand('${key}')">${isExp ? 'Hide' : 'How?'}</button>
-              </div>
-              ${isExp ? `
-                <div class="expand-panel">
-                  <div class="expand-inner" style="border-color:${d.color}20">
-                    <p class="expand-label" style="color:${d.color}">How to do it</p>
-                    <p class="expand-text">${ex.howTo}</p>
-                    ${ex.search ? `
-                      <button class="yt-btn" style="border:1px solid ${d.color}40;background:linear-gradient(135deg,${d.color}15,${d.color}08);color:${d.color}" onclick="event.stopPropagation();window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${ex.search} form tutorial'),'_blank')">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="${d.color}"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                        Watch Form Tutorial
-                      </button>
-                    ` : ''}
-                  </div>
-                </div>
-              ` : ''}
-            </div>
-          `;
-        }).join('')}
-      </div>
-    </div>
-
-    <div class="freq-card">
-      <div class="freq-title">Weekly Muscle Frequency</div>
-      ${FREQ.map(f => `
-        <div class="freq-row">
-          <div class="freq-header">
-            <span class="freq-muscle">${f.muscle}</span>
-            <span class="freq-detail">${f.freq} — ${f.note}</span>
-          </div>
-          <div class="freq-bar"><div class="freq-fill" style="width:${f.w};background:${f.c}"></div></div>
-        </div>
-      `).join('')}
-    </div>
-
-    <button class="tips-btn" onclick="toggleTips()">
-      <span>💡 Aesthetics Tips</span>
-      <span class="tips-arrow ${state.showTips ? 'open' : ''}">▾</span>
-    </button>
-
-    <div class="tips-panel ${state.showTips ? 'open' : ''}">
-      ${TIPS.map(t => `<div class="tip" style="border-left-color:${t.color}">${t.text}</div>`).join('')}
-    </div>
-
-    <div class="footer">
-      Chest+Tri · Back+Bi · Shoulders+Abs · Legs · Chest+Arms · Back+Shoulders · Rest
-      <br><span class="footer-sub">Tap to check off · "How?" for guides · 🎥 for video demos</span>
-    </div>
-  `;
-
-  document.getElementById('app').innerHTML = html;
+function buildPRsFromLogs(logs){
+  const prs={};
+  Object.keys(logs).forEach(k=>{
+    const entries=logs[k]||[];
+    let best=0;
+    entries.forEach(e=>e.sets.forEach(s=>{
+      const v=s.seconds||s.weight||s.reps||0;
+      if(v>best)best=v;
+    }));
+    if(best>0)prs[k]=best;
+  });
+  return prs;
 }
 
-function selectDay(i) { state.selectedDay = i; state.expanded = null; render(); }
-function toggleDone(i) {
-  const key = `${state.selectedDay}-${i}`;
-  state.completed[key] = !state.completed[key];
-  if (!state.completed[key]) delete state.completed[key];
-  save(); render();
-}
-function toggleExpand(key) { state.expanded = state.expanded === key ? null : key; render(); }
-function toggleTips() { state.showTips = !state.showTips; render(); }
+let S={tab:'workout',day:Math.max(0,new Date().getDay()-1===-1?6:new Date().getDay()-1),done:JSON.parse(localStorage.getItem('w4_done')||'{}'),logs:JSON.parse(localStorage.getItem('w4_logs')||'{}'),prs:JSON.parse(localStorage.getItem('w4_prs')||'null'),body:JSON.parse(localStorage.getItem('w4_body')||'{"height":170,"weights":[{"date":"2025-05-03","weight":62.75}]}'),week:parseInt(localStorage.getItem('w4_week')||'0'),exp:null,lg:null,pDay:null,pEx:null,ton:false,tstart:0,telap:0,tint:null,ron:false,rtot:0,rleft:0,rint:null,wks:null};
 
-render();
+if(S.prs===null){S.prs=buildPRsFromLogs(S.logs);localStorage.setItem('w4_prs',JSON.stringify(S.prs))}
+
+const cw=gw();
+if(S.week!==cw){
+  Object.keys(S.logs).forEach(k=>{
+    const entries=S.logs[k]||[];
+    let best=0;
+    entries.forEach(e=>e.sets.forEach(s=>{if((s.seconds||s.weight||s.reps||0)>best)best=s.seconds||s.weight||s.reps||0}));
+    if(best>0&&best>(S.prs[k]||0))S.prs[k]=best;
+  });
+  S.done={};S.logs={};S.week=cw;
+  localStorage.setItem('w4_done',JSON.stringify(S.done));
+  localStorage.setItem('w4_logs',JSON.stringify(S.logs));
+  localStorage.setItem('w4_prs',JSON.stringify(S.prs));
+  localStorage.setItem('w4_week',String(cw));
+}
+
+function sv(){localStorage.setItem('w4_done',JSON.stringify(S.done));localStorage.setItem('w4_logs',JSON.stringify(S.logs));localStorage.setItem('w4_prs',JSON.stringify(S.prs));localStorage.setItem('w4_body',JSON.stringify(S.body));localStorage.setItem('w4_week',String(S.week))}
+function gl(di,ei){const e=S.logs[`${di}-${ei}`]||[];return e.length?e[e.length-1]:null}
+function gpr(di,ei){return S.prs[`${di}-${ei}`]||0}
+function sw(t){S.tab=t;S.exp=null;S.lg=null;document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));document.getElementById({workout:'nw',timer:'nt',body:'nb',progress:'np',tips:'ni'}[t]).classList.add('on');R()}
+function sd(i){S.day=i;S.exp=null;S.lg=null;R()}
+function td(i){const k=`${S.day}-${i}`;S.done[k]=!S.done[k];if(!S.done[k])delete S.done[k];sv();R()}
+function te(i){const k=`${S.day}-${i}`;S.exp=S.exp===k?null:k;S.lg=null;R()}
+function tl(i){const k=`${S.day}-${i}`;S.lg=S.lg===k?null:k;S.exp=null;R()}
+function slog(di,ei){
+  const ex=D[di].exercises[ei],sets=[];
+  if(ex.timed){
+    for(let s=0;s<ex.sets;s++){const t=document.getElementById(`t-${s}`);if(t)sets.push({seconds:parseInt(t.value)||0})}
+  }else if(ex.repsOnly){
+    for(let s=0;s<ex.sets;s++){const r=document.getElementById(`r-${s}`);if(r)sets.push({reps:parseInt(r.value)||0})}
+  }else{
+    for(let s=0;s<ex.sets;s++){const w=document.getElementById(`w-${s}`),r=document.getElementById(`r-${s}`);if(w&&r)sets.push({weight:parseFloat(w.value)||0,reps:parseInt(r.value)||0})}
+  }
+  const k=`${di}-${ei}`;
+  if(!S.logs[k])S.logs[k]=[];
+  S.logs[k].push({date:new Date().toISOString().split('T')[0],sets});
+  if(ex.timed){sets.forEach(s=>{if((s.seconds||0)>(S.prs[k]||0))S.prs[k]=s.seconds})}
+  else if(ex.repsOnly){sets.forEach(s=>{if((s.reps||0)>(S.prs[k]||0))S.prs[k]=s.reps})}
+  else{sets.forEach(s=>{if((s.weight||0)>(S.prs[k]||0))S.prs[k]=s.weight})}
+  S.done[k]=true;S.lg=null;sv();R()
+}
+function stw(){S.ton=true;S.tstart=Date.now();S.telap=0;S.wks=null;S.tint=setInterval(()=>{S.telap=Date.now()-S.tstart;rtb()},1e3);rtb();R()}
+function spw(){clearInterval(S.tint);const d=D[S.day],c=d.exercises.filter((_,i)=>S.done[`${S.day}-${i}`]).length;let ts=0,tr=0,tv=0;d.exercises.forEach((_,i)=>{const l=gl(S.day,i);if(l&&S.done[`${S.day}-${i}`])l.sets.forEach(s=>{ts++;tr+=(s.reps||0);tv+=(s.weight||0)*(s.reps||0)})});S.wks={time:S.telap,ex:c,tot:d.exercises.length,sets:ts,reps:tr,vol:tv};S.ton=false;S.telap=0;rtb();if(S.tab==='timer')R()}
+function rtb(){const tb=document.getElementById('tb');if(!S.ton){tb.style.display='none';return}const d=D[S.day];tb.style.display='flex';tb.style.background='rgba(6,6,10,.94)';tb.style.borderBottom=`1px solid ${d.color}30`;tb.innerHTML=`<div style="display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;background:${d.color}15"><div class="pulse" style="width:7px;height:7px;border-radius:50%;background:${d.color}"></div><span class="mono" style="font-size:16px;font-weight:700;color:${d.color}">${fmt(S.telap)}</span></div><button style="padding:7px 14px;border-radius:9px;border:none;background:${d.color};color:#fff;font-size:11px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif" onclick="spw()">End</button>`}
+function str(secs,col){S.ron=true;S.rtot=secs;S.rleft=secs;const o=document.getElementById('ro');o.style.display='flex';rr(col);S.rint=setInterval(()=>{S.rleft--;if(S.rleft<=0){clearInterval(S.rint);S.ron=false;o.style.display='none';if(navigator.vibrate)navigator.vibrate([200,100,200])}else rr(col)},1e3)}
+function skr(){clearInterval(S.rint);S.ron=false;document.getElementById('ro').style.display='none'}
+function rr(c){const p=S.rleft/S.rtot*100,ci=2*Math.PI*90,o=ci-p/100*ci;document.getElementById('ro').innerHTML=`<div style="width:180px;height:180px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative"><svg style="position:absolute;inset:0;transform:rotate(-90deg)" width="180" height="180" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="${c}15" stroke-width="5"/><circle cx="100" cy="100" r="90" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="${ci}" stroke-dashoffset="${o}" stroke-linecap="round" style="transition:stroke-dashoffset 1s linear"/></svg><span class="mono" style="font-size:44px;font-weight:700;color:${c}">${S.rleft}</span><span style="font-size:12px;color:var(--t2);font-weight:600">REST</span></div><button style="margin-top:28px;padding:11px 28px;border-radius:11px;border:1px solid ${c}40;background:${c}15;color:${c};font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif" onclick="skr()">Skip</button>`}
+function addWeight(){const w=parseFloat(document.getElementById('nw_input').value);if(!w||w<20||w>300)return;S.body.weights.push({date:new Date().toISOString().split('T')[0],weight:w});sv();R()}
+function setHeight(){const h=parseFloat(document.getElementById('nh_input').value);if(!h||h<100||h>250)return;S.body.height=h;sv();R()}
+function delWeight(i){S.body.weights.splice(i,1);sv();R()}
+
+function R(){const app=document.getElementById('app');if(S.tab==='workout')app.innerHTML=rW();else if(S.tab==='timer')app.innerHTML=rT();else if(S.tab==='body')app.innerHTML=rB();else if(S.tab==='progress')app.innerHTML=rP();else app.innerHTML=rI()}
+
+function rW(){
+const d=D[S.day],cc=d.exercises.filter((_,i)=>S.done[`${S.day}-${i}`]).length,pct=cc/d.exercises.length*100;
+document.getElementById('g1').style.background=`radial-gradient(circle,${d.color}20,transparent 70%)`;
+let h=`<div style="margin-bottom:20px;${S.ton?'padding-top:calc(env(safe-area-inset-top,0px) + 56px)':''}"><p class="mono" style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${d.color};font-weight:600;margin-bottom:5px">Aesthetics Program</p><h1 style="font-size:26px;font-weight:700;line-height:1.2;color:#fff">Build Your Best Physique</h1><p style="font-size:12px;color:var(--t3);margin-top:5px">${curW()} kg \u00B7 V-Taper \u00B7 Lean Muscle \u00B7 45-50 min</p></div>`;
+h+=`<div class="sbar">${D.map(dd=>`<span class="st mono" style="color:${dd.color};background:${dd.color}12">${dd.tag}</span>`).join('')}</div>`;
+h+=`<div class="dscroll">${D.map((dd,i)=>`<button class="dbtn" onclick="sd(${i})" style="${S.day===i?`border-color:${dd.color};background:${dd.color}12;color:${dd.color}`:''}">` +dd.emoji+`<span style="font-size:10px">${dd.day.slice(0,3)}</span></button>`).join('')}</div>`;
+h+=`<div class="dc" style="border-color:${d.color}20"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px"><div><div class="tag mono" style="background:${d.color}18;color:${d.color};font-size:9px">${d.label}</div><div style="font-size:20px;font-weight:700;color:#fff;margin-top:5px">${d.day}</div></div><div style="text-align:right"><div class="mono" style="font-size:24px;font-weight:700;color:${d.color}">${cc}/${d.exercises.length}</div><div style="font-size:9px;color:var(--t3)">done</div></div></div>`;
+h+=`<div style="padding:8px 11px;border-radius:9px;background:${d.color}08;border:1px solid ${d.color}12;margin-bottom:12px"><p style="font-size:10.5px;color:${d.color};margin:0;font-style:italic">\u2728 ${d.aesthetic}</p></div>`;
+h+=`<div style="width:100%;height:3px;background:var(--b1);border-radius:3px;margin-bottom:16px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${d.color};border-radius:3px;transition:width .4s"></div></div><div>`;
+d.exercises.forEach((ex,i)=>{
+const k=`${S.day}-${i}`,dn=!!S.done[k],isE=S.exp===k,isL=S.lg===k,last=gl(S.day,i);
+h+=`<div class="ex" style="${isE||isL?`border-color:${d.color}40`:dn?`border-color:${d.color}25;background:${d.color}06`:''};${dn?'opacity:.6':''}"><div class="exr" onclick="td(${i})"><div class="cb" style="${dn?`border-color:${d.color};background:${d.color}`:''}">` +(dn?'<svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>':'')+`</div><div style="flex:1;min-width:0"><div class="exn" style="${dn?'color:var(--t2);text-decoration:line-through':''}">${ex.name}</div><div class="exm"><span><span class="v" style="color:${d.color}">${ex.sets}</span> sets</span><span><span class="v" style="color:${d.color}">${ex.reps}</span> reps</span>${ex.rest?`<span>${ex.rest}s rest</span>`:''}</div><div class="ext">\u{1F4A1} ${ex.note}</div>${last?`<div class="ll" style="background:${d.color}12;color:${d.color}">\u{1F4CA} ${ex.timed?last.sets.map(s=>s.seconds+'s').join(', '):ex.repsOnly?last.sets.map(s=>s.reps+' reps').join(', '):last.sets.map(s=>s.weight+'\u00D7'+s.reps).join(', ')}</div>`:''}</div><div class="ab"><button class="sb" style="${isL?`border-color:${d.color};color:${d.color}`:''}" onclick="event.stopPropagation();tl(${i})">Log</button><button class="sb" style="${isE?`border-color:${d.color};color:${d.color}`:''}" onclick="event.stopPropagation();te(${i})">How?</button>${ex.rest?`<button class="sb" onclick="event.stopPropagation();str(${ex.rest},'${d.color}')">\u23F1</button>`:''}</div></div>`;
+if(isL){h+=`<div class="lp"><p class="mono" style="font-size:10px;color:${d.color};font-weight:700;letter-spacing:1px;margin-bottom:8px">LOG SETS</p>`;for(let s=0;s<ex.sets;s++){const ps=last&&last.sets[s]?last.sets[s]:null;if(ex.timed){h+=`<div class="sr"><span class="sl mono" style="color:${d.color}">Set ${s+1}</span><div class="ig"><input type="number" id="t-${s}" placeholder="${ps?ps.seconds:'0'}" value="${ps?ps.seconds:''}" step="1" min="0" style="width:85px"><span>seconds</span></div></div>`}else if(ex.repsOnly){h+=`<div class="sr"><span class="sl mono" style="color:${d.color}">Set ${s+1}</span><div class="ig"><input type="number" id="r-${s}" placeholder="${ps?ps.reps:'0'}" value="${ps?ps.reps:''}" step="1" min="0" style="width:85px"><span>reps</span></div></div>`}else{h+=`<div class="sr"><span class="sl mono" style="color:${d.color}">Set ${s+1}</span><div class="ig"><input type="number" id="w-${s}" placeholder="${ps?ps.weight:'0'}" value="${ps?ps.weight:''}" step="0.5" min="0" style="width:65px"><span>kg</span></div><div class="ig"><input type="number" id="r-${s}" placeholder="${ps?ps.reps:'0'}" value="${ps?ps.reps:''}" step="1" min="0" style="width:65px"><span>reps</span></div></div>`}}h+=`<button class="svb" style="background:${d.color};color:#fff" onclick="event.stopPropagation();slog(${S.day},${i})">Save \u2713</button></div>`}
+if(isE){h+=`<div class="ep"><div class="ei" style="border-color:${d.color}18"><p class="mono" style="font-size:10px;color:${d.color};font-weight:700;letter-spacing:1px;margin:0 0 5px">HOW TO DO IT</p><p style="font-size:12px;line-height:1.6;color:#bbb;margin:0 0 8px">${ex.howTo}</p>${ex.ft?`<p class="mono" style="font-size:9px;color:${d.color};font-weight:700;letter-spacing:1px;margin:0 0 5px">FORM CUES</p>${ex.ft.map(t=>`<p style="font-size:11px;color:#999;line-height:1.4;margin:0 0 5px;padding-left:9px;border-left:2px solid ${d.color}25">\u26A1 ${t}</p>`).join('')}`:''} ${ex.search?`<button class="yb" style="border:1px solid ${d.color}30;background:${d.color}10;color:${d.color}" onclick="event.stopPropagation();window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${ex.search} form tutorial'),'_blank')"><svg width="14" height="14" viewBox="0 0 24 24" fill="${d.color}"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Watch Tutorial</button>`:''}</div></div>`}
+h+=`</div>`});
+h+=`</div></div>`;
+h+=`<div class="fc"><div class="mono" style="font-size:10px;color:var(--t2);font-weight:700;letter-spacing:1.5px;margin-bottom:8px">WEEKLY FREQUENCY</div>${FR.map(f=>`<div style="margin-bottom:7px"><div style="display:flex;justify-content:space-between;margin-bottom:2px"><span style="font-size:10.5px;color:#bbb">${f.m}</span><span style="font-size:9px;color:var(--t3)">${f.f}</span></div><div class="fb"><div style="width:${f.w};height:100%;background:${f.c};border-radius:3px;opacity:.6"></div></div></div>`).join('')}</div>`;
+h+=`<div class="ft">Logs reset weekly \u00B7 PRs saved forever</div>`;return h}
+
+function rT(){
+const d=D[S.day];document.getElementById('g1').style.background=`radial-gradient(circle,${d.color}15,transparent 70%)`;
+let h=`<div style="margin-bottom:20px;${S.ton?'padding-top:calc(env(safe-area-inset-top,0px) + 56px)':''}"><p class="mono" style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${d.color};font-weight:600;margin-bottom:5px">Timer</p><h1 style="font-size:26px;font-weight:700;color:#fff">${d.day}</h1><p style="font-size:12px;color:var(--t3);margin-top:4px">${d.label}</p></div>`;
+if(S.wks){const w=S.wks;h+=`<div class="dc" style="border-color:${d.color}30;text-align:center"><div style="font-size:13px;color:${d.color};font-weight:700;margin-bottom:14px">\u{1F389} COMPLETE</div><div class="mono" style="font-size:40px;font-weight:700;color:#fff;margin-bottom:3px">${fmt(w.time)}</div><div style="font-size:11px;color:var(--t2);margin-bottom:20px">Total Time</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px">${[{v:`${w.ex}/${w.tot}`,l:"Exercises"},{v:w.sets,l:"Sets"},{v:Math.round(w.vol),l:"Vol (kg)"}].map(s=>`<div style="background:var(--c2);border-radius:11px;padding:12px 6px"><div class="mono" style="font-size:20px;font-weight:700;color:${d.color}">${s.v}</div><div style="font-size:9px;color:var(--t3);margin-top:2px">${s.l}</div></div>`).join('')}</div><button style="padding:10px 22px;border-radius:10px;border:1px solid var(--b2);background:var(--c2);color:var(--t);font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif" onclick="S.wks=null;R()">Dismiss</button></div>`}
+else if(!S.ton){h+=`<div class="dc" style="border-color:${d.color}20;text-align:center"><div style="font-size:54px;margin-bottom:14px">${d.emoji}</div><div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:20px">${d.label}</div><button onclick="stw()" style="width:100%;padding:15px;border-radius:13px;border:none;background:${d.color};color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif">Start Workout</button><p style="font-size:10px;color:var(--t3);margin-top:10px">Tracks total session time</p></div>`}
+else{h+=`<div class="dc" style="border-color:${d.color}30;text-align:center"><div class="pulse" style="width:10px;height:10px;border-radius:50%;background:${d.color};margin:0 auto 14px"></div><div class="mono" style="font-size:48px;font-weight:700;color:#fff;margin-bottom:20px" id="tlive">${fmt(S.telap)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button onclick="sw('workout')" style="padding:11px;border-radius:11px;border:1px solid ${d.color}30;background:${d.color}10;color:${d.color};font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif">\u2190 Exercises</button><button onclick="spw()" style="padding:11px;border-radius:11px;border:1px solid #ff6b6b30;background:#ff6b6b10;color:#ff6b6b;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif">End</button></div></div>`}
+h+=`<div class="dc" style="border-color:var(--b1)"><div class="mono" style="font-size:10px;color:var(--t2);font-weight:700;letter-spacing:1.5px;margin-bottom:12px">REST TIMER</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px">${[30,45,60,90,120,180].map(s=>`<button onclick="str(${s},'${d.color}')" class="mono" style="padding:12px 6px;border-radius:11px;border:1px solid ${d.color}25;background:${d.color}08;color:${d.color};font-size:13px;font-weight:700;cursor:pointer">${s<60?s+'s':s/60+'m'}</button>`).join('')}</div></div>`;return h}
+
+function rB(){
+const bc="#10B981";document.getElementById('g1').style.background=`radial-gradient(circle,${bc}15,transparent 70%)`;
+const w=curW(),h0=curH(),b=bmi(),bcat=bmiCat(),pr=protein();const weights=S.body.weights;const first=weights.length?weights[0].weight:w;const change=w-first;
+let h=`<div style="margin-bottom:20px"><p class="mono" style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:${bc};font-weight:600;margin-bottom:5px">Body Stats</p><h1 style="font-size:26px;font-weight:700;color:#fff">Track Your Body</h1><p style="font-size:12px;color:var(--t3);margin-top:4px">Weight, BMI & nutrition targets</p></div>`;
+h+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px"><div class="bstat"><div class="mono" style="font-size:28px;font-weight:700;color:${bc}">${w}</div><div style="font-size:10px;color:var(--t3);margin-top:2px">Current Weight (kg)</div></div><div class="bstat"><div class="mono" style="font-size:28px;font-weight:700;color:${bcat.c}">${b}</div><div style="font-size:10px;color:var(--t3);margin-top:2px">BMI \u00B7 <span style="color:${bcat.c}">${bcat.t}</span></div></div><div class="bstat"><div class="mono" style="font-size:28px;font-weight:700;color:#A855F7">${pr}g</div><div style="font-size:10px;color:var(--t3);margin-top:2px">Daily Protein Target</div></div><div class="bstat"><div class="mono" style="font-size:28px;font-weight:700;color:${change<=0?'#10B981':'#F59E0B'}">${change>0?'+':''}${change.toFixed(1)}</div><div style="font-size:10px;color:var(--t3);margin-top:2px">kg Since Start</div></div></div>`;
+h+=`<div class="bc"><div class="mono" style="font-size:10px;color:${bc};font-weight:700;letter-spacing:1.5px;margin-bottom:12px">LOG TODAY'S WEIGHT</div><div style="display:flex;align-items:center;gap:10px"><input type="number" id="nw_input" placeholder="${w}" step="0.1" min="20" max="300" class="binput" style="flex:1;width:auto"><span style="font-size:12px;color:var(--t3)">kg</span><button onclick="addWeight()" style="padding:12px 20px;border-radius:10px;border:none;background:${bc};color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif">Save</button></div></div>`;
+h+=`<div class="bc"><div class="mono" style="font-size:10px;color:${bc};font-weight:700;letter-spacing:1.5px;margin-bottom:12px">HEIGHT</div><div style="display:flex;align-items:center;gap:10px"><input type="number" id="nh_input" value="${h0}" step="0.5" min="100" max="250" class="binput" style="flex:1;width:auto"><span style="font-size:12px;color:var(--t3)">cm</span><button onclick="setHeight()" style="padding:12px 20px;border-radius:10px;border:none;background:var(--c2);color:var(--t);font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--b2)">Update</button></div></div>`;
+h+=`<div class="bc"><div class="mono" style="font-size:10px;color:${bc};font-weight:700;letter-spacing:1.5px;margin-bottom:12px">WEIGHT HISTORY</div>`;
+if(!weights.length){h+=`<p style="font-size:12px;color:var(--t3);text-align:center;padding:14px 0">No entries yet</p>`}else{
+if(weights.length>=2){const minW=Math.min(...weights.map(w=>w.weight))-1,maxW=Math.max(...weights.map(w=>w.weight))+1,range=maxW-minW||1;h+=`<div style="height:80px;margin-bottom:14px;position:relative;background:var(--c2);border-radius:10px;overflow:hidden;padding:8px"><svg width="100%" height="100%" viewBox="0 0 ${Math.max(weights.length-1,1)*40} 64" preserveAspectRatio="none" style="display:block"><polyline points="${weights.map((w,i)=>`${i*40},${64-((w.weight-minW)/range)*64}`).join(' ')}" fill="none" stroke="${bc}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${weights.map((w,i)=>`<circle cx="${i*40}" cy="${64-((w.weight-minW)/range)*64}" r="3" fill="${bc}"/>`).join('')}</svg></div>`}
+weights.slice().reverse().forEach((entry,ri)=>{const i=weights.length-1-ri;h+=`<div class="wrow"><span style="color:var(--t2)">${fd(entry.date)}</span><div style="display:flex;align-items:center;gap:8px"><span class="mono" style="color:#fff;font-size:13px">${entry.weight} kg</span>${i>0?`<button onclick="delWeight(${i})" style="padding:2px 6px;border-radius:4px;border:1px solid #4a2020;background:#2a1515;color:#ff6b6b;font-size:8px;font-weight:700;cursor:pointer">\u2715</button>`:''}</div></div>`})}
+h+=`</div>`;
+h+=`<div class="bc"><div class="mono" style="font-size:10px;color:${bc};font-weight:700;letter-spacing:1.5px;margin-bottom:10px">YOUR NUTRITION TARGETS</div><div class="ti" style="border-left-color:${bc}"><strong>Protein: ${pr}g/day</strong> (1.6g \u00D7 ${w}kg).</div><div class="ti" style="border-left-color:#4ECDC4"><strong>Water: 3-4 litres/day.</strong></div><div class="ti" style="border-left-color:#F59E0B"><strong>Sample ${pr}g day:</strong> ${Math.round(pr*0.24)}g breakfast \u2192 ${Math.round(pr*0.28)}g lunch \u2192 ${Math.round(pr*0.22)}g snack \u2192 ${Math.round(pr*0.26)}g dinner.</div></div>`;
+h+=`<div class="ft">Weight updates protein target across the app</div>`;return h}
+
+function rP(){
+document.getElementById('g1').style.background=`radial-gradient(circle,#A855F715,transparent 70%)`;
+let h=`<div style="margin-bottom:20px"><p class="mono" style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#A855F7;font-weight:600;margin-bottom:5px">Progress</p><h1 style="font-size:26px;font-weight:700;color:#fff">Track Your Gains</h1><p style="font-size:11px;color:var(--t3);margin-top:4px">Logs reset weekly \u00B7 PRs never reset</p></div>`;
+if(S.pDay!==null&&S.pEx!==null){const d=D[S.pDay],ex=d.exercises[S.pEx],entries=S.logs[`${S.pDay}-${S.pEx}`]||[],pr=gpr(S.pDay,S.pEx);
+h+=`<button class="sb" style="margin-bottom:12px;border-color:${d.color};color:${d.color}" onclick="S.pDay=null;S.pEx=null;R()">\u2190 Back</button>`;
+h+=`<div class="pc" style="border-color:${d.color}25"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px"><div><div style="font-size:14px;font-weight:700;color:#fff">${ex.name}</div><div style="font-size:10px;color:var(--t2);margin-top:2px">${d.day} \u2014 ${d.label}</div></div>${pr>0?`<div class="prb" style="background:${d.color}18;color:${d.color}">\u{1F3C6} PR ${pr}${ex.timed?'s':ex.repsOnly?' reps':'kg'}</div>`:''}</div>`;
+if(!entries.length)h+=`<p style="font-size:11px;color:var(--t3);text-align:center;padding:16px 0">No logs this week yet</p>`;
+else{if(entries.length>=2){const lm=ex.timed?Math.max(...entries[entries.length-1].sets.map(s=>s.seconds||0)):ex.repsOnly?Math.max(...entries[entries.length-1].sets.map(s=>s.reps||0)):Math.max(...entries[entries.length-1].sets.map(s=>s.weight||0)),pm=ex.timed?Math.max(...entries[entries.length-2].sets.map(s=>s.seconds||0)):ex.repsOnly?Math.max(...entries[entries.length-2].sets.map(s=>s.reps||0)):Math.max(...entries[entries.length-2].sets.map(s=>s.weight||0)),diff=lm-pm;if(diff>0)h+=`<div style="padding:8px 10px;border-radius:9px;background:#10B98112;border:1px solid #10B98125;margin-bottom:8px"><p style="font-size:10px;color:#10B981;margin:0;font-weight:600">\u{1F4C8} +${diff}${ex.timed?'s':ex.repsOnly?' reps':'kg'} since last session!</p></div>`;else if(diff===0)h+=`<div style="padding:8px 10px;border-radius:9px;background:#F59E0B12;border:1px solid #F59E0B25;margin-bottom:8px"><p style="font-size:10px;color:#F59E0B;margin:0;font-weight:600">\u{1F4CA} Same as last session \u2014 push for more next time</p></div>`}
+entries.slice().reverse().forEach(e=>{h+=`<div class="hr"><span style="color:var(--t2)">${fd(e.date)}</span><span class="mono" style="color:#fff;font-size:10px">${ex.timed?e.sets.map(s=>s.seconds+'s').join(' | '):ex.repsOnly?e.sets.map(s=>s.reps+' reps').join(' | '):e.sets.map(s=>s.weight+'\u00D7'+s.reps).join(' | ')}</span></div>`})}
+h+=`</div>`;
+if(entries.length){if(ex.timed){const le=entries[entries.length-1],best=Math.max(...le.sets.map(s=>s.seconds||0));h+=`<div class="ts" style="border-color:${d.color}25"><h3 style="font-size:12px">\u{1F4A1} Progression</h3><div class="ti" style="border-left-color:#10B981"><strong>Best hold this week: ${best}s.</strong> Try to add 5 seconds per set each session.</div></div>`}else if(ex.repsOnly){const le=entries[entries.length-1],tr=parseInt(ex.reps.split('-').pop())||12,ok=le.sets.every(s=>s.reps>=tr);h+=`<div class="ts" style="border-color:${d.color}25"><h3 style="font-size:12px">\u{1F4A1} Progression</h3>${ok?`<div class="ti" style="border-left-color:#10B981"><strong>All sets hit ${tr} reps.</strong> Try adding 1-2 reps per set next session.</div>`:`<div class="ti" style="border-left-color:#F59E0B"><strong>Build up to ${tr} reps on all sets</strong> with good form before adding reps.</div>`}</div>`}else{const le=entries[entries.length-1],tr=parseInt(ex.reps.split('-').pop())||12,ok=le.sets.every(s=>s.reps>=tr);h+=`<div class="ts" style="border-color:${d.color}25"><h3 style="font-size:12px">\u{1F4A1} Progression</h3>${ok?`<div class="ti" style="border-left-color:#10B981"><strong>Ready to increase!</strong> All sets hit ${tr} reps. Go up 1-2.5 kg.</div>`:`<div class="ti" style="border-left-color:#F59E0B"><strong>Stay here.</strong> Work until all sets hit ${tr} reps.</div>`}</div>`}}
+}else{
+D.forEach((d,di)=>{h+=`<div style="margin-bottom:16px"><div style="display:flex;align-items:center;gap:5px;margin-bottom:7px"><span>${d.emoji}</span><span style="font-size:12px;font-weight:700;color:${d.color}">${d.day}</span><span style="font-size:10px;color:var(--t3)">\u2014 ${d.label}</span></div>`;
+d.exercises.forEach((ex,ei)=>{const entries=S.logs[`${di}-${ei}`]||[],last=entries.length?entries[entries.length-1]:null,pr=gpr(di,ei);
+h+=`<button class="pb" onclick="S.pDay=${di};S.pEx=${ei};R()" style="border-color:${last?d.color+'20':'var(--b1)'}"><div><span style="font-size:11px;color:${last?'#fff':'var(--t3)'}">${ex.name}</span>${last?`<div style="font-size:9px;color:var(--t2)">This week: ${ex.timed?last.sets.map(s=>s.seconds+'s').join(', '):ex.repsOnly?last.sets.map(s=>s.reps+' reps').join(', '):last.sets.map(s=>s.weight+'\u00D7'+s.reps).join(', ')}</div>`:`<div style="font-size:9px;color:var(--t4)">No logs this week</div>`}</div>${pr>0?`<span class="prb" style="background:${d.color}18;color:${d.color}">PR ${pr}${ex.timed?'s':ex.repsOnly?' reps':'kg'}</span>`:'<span style="color:var(--t4)">\u2192</span>'}</button>`});
+h+=`</div>`});
+h+=`<div style="text-align:center;padding:12px 0 24px"><button class="clr" onclick="if(confirm('Clear ALL data including PRs?')){S.logs={};S.done={};S.prs={};sv();R()}">Reset All</button></div>`}
+return h}
+
+function rI(){
+document.getElementById('g1').style.background=`radial-gradient(circle,#10B98115,transparent 70%)`;const pr=protein();
+return`<div style="margin-bottom:20px"><p class="mono" style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#10B981;font-weight:600;margin-bottom:5px">Improve</p><h1 style="font-size:26px;font-weight:700;color:#fff">Tips & Guidance</h1></div>
+<div class="ts"><h3>\u{1F4C8} Increasing Weight</h3><div class="ti" style="border-left-color:#10B981"><strong>The rule:</strong> All sets at top rep range with good form \u2192 +1-2.5 kg upper body, +2.5-5 kg lower body.</div><div class="ti" style="border-left-color:#4ECDC4"><strong>Example:</strong> 3\u00D710-12, you did 12/12/12 \u2192 go up. Did 12/11/9 \u2192 stay.</div><div class="ti" style="border-left-color:#F59E0B"><strong>Micro-loading:</strong> Can't add 2.5 kg? Add 1 rep per set instead.</div><div class="ti" style="border-left-color:#A855F7"><strong>At 15</strong>, expect weekly increases on compounds for the first few months.</div></div>
+<div class="ts"><h3>\u26A1 Form Mistakes</h3><div class="ti" style="border-left-color:#FF6B35"><strong>Ego lifting:</strong> Can't control 3s down = too heavy.</div><div class="ti" style="border-left-color:#FF6B6B"><strong>Bench shoulders:</strong> Squeeze blades, elbows at 45\u00B0.</div><div class="ti" style="border-left-color:#4ECDC4"><strong>Back exercises:</strong> Drive elbows back, hands are hooks.</div><div class="ti" style="border-left-color:#F59E0B"><strong>Lateral raises:</strong> 3-5 kg. Light + perfect form wins.</div><div class="ti" style="border-left-color:#10B981"><strong>Squats:</strong> Go deep. Partial reps = partial muscles.</div></div>
+<div class="ts"><h3>\u{1F969} Nutrition</h3><div class="ti" style="border-left-color:#FF6B35"><strong>Protein: ${pr}g/day</strong> (1.6g \u00D7 ${curW()}kg). Updates with your body weight.</div><div class="ti" style="border-left-color:#4ECDC4"><strong>Sources:</strong> Eggs (6g), chicken (31g/100g), paneer (18g/100g), dal (9g/cup), whey (24g/scoop).</div><div class="ti" style="border-left-color:#FF6B6B"><strong>Don't starve.</strong> With 2 hrs tennis daily, undereating = weak, not lean.</div><div class="ti" style="border-left-color:#10B981"><strong>Water: 3-4L daily</strong>, especially in Nagpur heat.</div><div class="ti" style="border-left-color:#A855F7"><strong>Timing:</strong> Carbs + protein 1-2 hrs pre-gym. Protein meal 1-2 hrs post.</div></div>
+<div class="ts"><h3>\u{1F4A4} Recovery</h3><div class="ti" style="border-left-color:#6366F1"><strong>8-9 hours sleep.</strong> Growth hormone peaks during deep sleep.</div><div class="ti" style="border-left-color:#A855F7"><strong>Soreness vs pain:</strong> Dull ache = good. Sharp pain during exercise = stop.</div></div>
+<div class="ts"><h3>\u{1FA9E} Tracking</h3><div class="ti" style="border-left-color:#10B981"><strong>Monthly photos.</strong> Same spot, lighting, time.</div><div class="ti" style="border-left-color:#4ECDC4"><strong>Weekly weigh-in.</strong> Use the Body tab to log it!</div><div class="ti" style="border-left-color:#F59E0B"><strong>Measurements > scale.</strong> Waist, shoulders, arms monthly.</div></div>
+<div class="ft">Consistency beats everything.</div>`}
+
+R();
 </script>
 </body>
 </html>
